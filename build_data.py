@@ -1319,6 +1319,11 @@ def _mun_csv(nome):
     return _MUN_CACHE[nome]
 
 
+# Nos CSVs municipais da RAIS, "ind_transformacao" é a indústria SEM os CNAEs do
+# setor (cada vínculo cai num recorte só). A indústria da cidade é a soma dos dois.
+_RECORTES_INDUSTRIA = ['ind_transformacao'] + [c['codigo'] for c in CNAES]
+
+
 def build_municipios(codes):
     est = _mun_csv('RAIS_Municipio_Estab')
     if est is None:
@@ -1328,14 +1333,14 @@ def build_municipios(codes):
     ano = int(est['ano'].max())
     e = est[est['ano'] == ano]
     setor = e[e['recorte'].isin(codes)].groupby('municipio6')[['estabelecimentos', 'vinculos']].sum()
-    ind = e[e['recorte'] == 'ind_transformacao'].set_index('municipio6')[['estabelecimentos', 'vinculos']]
+    ind = e[e['recorte'].isin(_RECORTES_INDUSTRIA)].groupby('municipio6')[['estabelecimentos', 'vinculos']].sum()
     rs = ri = None
     ano_rem = None
     if rem is not None and len(rem):
         ano_rem = int(rem['ano'].max())
         r = rem[rem['ano'] == ano_rem]
         rs = r[r['recorte'].isin(codes)].groupby('municipio6')[['vinculos_com_remun', 'remun_dez_total']].sum()
-        ri = r[r['recorte'] == 'ind_transformacao'].set_index('municipio6')[['vinculos_com_remun', 'remun_dez_total']]
+        ri = r[r['recorte'].isin(_RECORTES_INDUSTRIA)].groupby('municipio6')[['vinculos_com_remun', 'remun_dez_total']].sum()
 
     def media(df, m):
         if df is None or m not in df.index:
@@ -1431,7 +1436,7 @@ def _rotatividade_municipios(codes, itens):
     cols = ['vinculos_ativos', 'admissoes', 'desligamentos', 'ativos_12m_mais', 'tempo_emprego_meses_total']
     ind_rot = lambda v: _indicadores_rot(*(float(v[c]) for c in cols))
     seg = r[r['recorte'].isin(codes)].groupby('municipio6')[cols].sum()
-    ind = r[r['recorte'] == 'ind_transformacao'].groupby('municipio6')[cols].sum()
+    ind = r[r['recorte'].isin(_RECORTES_INDUSTRIA)].groupby('municipio6')[cols].sum()
     for it in itens:
         m = it['m6']
         it['rot'] = ind_rot(seg.loc[m]) if m in seg.index else None
