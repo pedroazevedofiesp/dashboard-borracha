@@ -1042,26 +1042,30 @@
     { id: 'otimista', rotulo: 'Otimista', desc: 'importação chinesa em queda, dólar alto e clientes acelerando', resp: { imp: 'caem', dolar: 'alto', veic: 'crescimento', fam: 'crescimento' } },
   ];
 
+  // Alternativas ordenadas da pior para a melhor para a produção nacional,
+  // com o número de cada uma no rótulo. Rótulos em função recebem os ritmos
+  // históricos do segmento (sectors[x].simulador.segmento).
+  const taxaR = v => `${v >= 0 ? '+' : '−'}${Math.abs(Math.round(v)).toLocaleString('pt-BR')}% ao ano`;
   const CEN_PERGUNTAS = [
-    { id: 'imp', texto: `O que vai acontecer com as importações vindas da China até ${CEN_HORIZONTE}?`, opcoes: [
-      { id: 'ritmo', rotulo: 'Continuam no ritmo atual', expl: 'a importação da China segue crescendo no ritmo médio dos últimos anos' },
-      { id: 'desacelera', rotulo: 'Desaceleram', expl: 'a importação da China passa a crescer no mesmo ritmo das demais origens' },
-      { id: 'caem', rotulo: 'Caem (defesa comercial, frete mais caro)', expl: 'a importação da China cai 5% ao ano' },
+    { id: 'imp', texto: `Importações vindas da China até ${CEN_HORIZONTE}`, opcoes: [
+      { id: 'ritmo', rotulo: g => `Seguem a tendência recente: ${taxaR(g.g_importacao_china || 0)}`, expl: 'a importação da China segue a tendência dos últimos anos' },
+      { id: 'desacelera', rotulo: 'Param de crescer: ficam no nível de hoje (0% ao ano)', expl: 'a importação da China para de crescer' },
+      { id: 'caem', rotulo: 'Recuam: −5% ao ano (defesa comercial, frete mais caro)', expl: 'a importação da China recua 5% ao ano' },
     ] },
-    { id: 'dolar', texto: `Onde estará o dólar até ${CEN_HORIZONTE}?`, opcoes: [
-      { id: 'baixo', rotulo: 'Cai para cerca de R$ 5,00', v: 5.0 },
-      { id: 'atual', rotulo: 'Fica perto de R$ 5,50, como hoje', v: 5.5 },
-      { id: 'alto', rotulo: 'Sobe para cerca de R$ 6,00', v: 6.0 },
+    { id: 'dolar', texto: `Dólar até ${CEN_HORIZONTE}`, opcoes: [
+      { id: 'baixo', rotulo: 'Mais barato: R$ 5,00 (favorece o importado)', v: 5.0 },
+      { id: 'atual', rotulo: 'Estável: R$ 5,50, como hoje', v: 5.5 },
+      { id: 'alto', rotulo: 'Mais caro: R$ 6,00 (protege o produto nacional)', v: 6.0 },
     ] },
-    { id: 'veic', texto: 'Como fica a demanda de veículos e transporte (montadoras, autopeças, transportadoras)?', opcoes: [
-      { id: 'retracao', rotulo: 'Desacelera (2 p.p. ao ano abaixo do ritmo atual)', v: -2 },
-      { id: 'estavel', rotulo: 'Segue o ritmo atual', v: 0 },
-      { id: 'crescimento', rotulo: 'Acelera (2 p.p. ao ano acima do ritmo atual)', v: 2 },
+    { id: 'veic', texto: 'Demanda de veículos e transporte (montadoras, autopeças, transportadoras)', opcoes: [
+      { id: 'retracao', rotulo: 'Esfria: cresce 2 p.p. ao ano menos que hoje', v: -2 },
+      { id: 'estavel', rotulo: 'Segue como hoje', v: 0 },
+      { id: 'crescimento', rotulo: 'Aquece: cresce 2 p.p. ao ano mais que hoje', v: 2 },
     ] },
-    { id: 'fam', texto: 'E o consumo das famílias (reposição de peças, artigos de borracha)?', opcoes: [
-      { id: 'retracao', rotulo: 'Desacelera (1 p.p. ao ano abaixo)', v: -1 },
-      { id: 'estavel', rotulo: 'Segue o ritmo atual', v: 0 },
-      { id: 'crescimento', rotulo: 'Acelera (1 p.p. ao ano acima)', v: 1 },
+    { id: 'fam', texto: 'Consumo das famílias (reposição de peças, artigos de borracha)', opcoes: [
+      { id: 'retracao', rotulo: 'Esfria: cresce 2 p.p. ao ano menos que hoje', v: -2 },
+      { id: 'estavel', rotulo: 'Segue como hoje', v: 0 },
+      { id: 'crescimento', rotulo: 'Aquece: cresce 2 p.p. ao ano mais que hoje', v: 2 },
     ] },
   ];
   const cenOpcao = (q, id) => CEN_PERGUNTAS.find(x => x.id === q).opcoes.find(o => o.id === id);
@@ -1150,7 +1154,7 @@
     const dV = oV.focus != null ? oV.focus - gCA : oV.v, dF = oF.focus != null ? oF.focus - gCA : oF.v;
     const gMerc = gCA + (pesos ? pesos.veic * dV + pesos.fam * dF : 0);
     const temChina = g.importacao_china != null && g.importacao_china > 0;
-    const gChina = !temChina ? 0 : resp.imp === 'ritmo' ? (g.g_importacao_china || 0) : resp.imp === 'desacelera' ? (g.g_importacao_resto || 0) : -5;
+    const gChina = !temChina ? 0 : resp.imp === 'ritmo' ? (g.g_importacao_china || 0) : resp.imp === 'desacelera' ? 0 : -5;
     const gResto = temChina ? (g.g_importacao_resto || 0) : (g.g_importacao || 0);
     const gExp = g.g_exportacao || 0;
     const sens = cenSensCambio();
@@ -1180,8 +1184,10 @@
   }
 
   function cenPerguntasHtml() {
+    const b = cenBase();
+    const rot = o => typeof o.rotulo === 'function' ? (b ? o.rotulo(b.g) : '') : o.rotulo;
     return CEN_PERGUNTAS.map(q => `<fieldset class="cen-q"><legend>${q.texto}</legend>` + q.opcoes.map(o =>
-      `<label class="cen-op${cen.resp[q.id] === o.id ? ' sel' : ''}"><input type="radio" name="cen-q-${q.id}" value="${o.id}" data-q="${q.id}"${cen.resp[q.id] === o.id ? ' checked' : ''}>${o.rotulo}</label>`).join('') + '</fieldset>').join('');
+      `<label class="cen-op${cen.resp[q.id] === o.id ? ' sel' : ''}"><input type="radio" name="cen-q-${q.id}" value="${o.id}" data-q="${q.id}"${cen.resp[q.id] === o.id ? ' checked' : ''}>${rot(o)}</label>`).join('') + '</fieldset>').join('');
   }
 
   function renderCenarios() {
@@ -1268,11 +1274,11 @@
     const anoDol = anosF.length ? Math.max(...anosF) : null;
     const dol = anoDol ? focusVal('Câmbio', anoDol) : null;
     const [, qD, qV, qF] = CEN_PERGUNTAS;
-    if (dol != null && !qD.opcoes.some(o => o.id === 'focus')) qD.opcoes.push({ id: 'focus', rotulo: `Segue o Focus: R$ ${dol.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} em ${anoDol}`, v: dol });
+    if (dol != null && !qD.opcoes.some(o => o.id === 'focus')) qD.opcoes.push({ id: 'focus', rotulo: `Projeção do mercado (Focus): R$ ${dol.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} em ${anoDol}`, v: dol });
     const gInd = focusMedia('PIB Indústria', anoAtual, CEN_HORIZONTE);
     const gFam = focusMedia('PIB Despesa de consumo das famílias', anoAtual, CEN_HORIZONTE);
-    if (gInd != null && !qV.opcoes.some(o => o.id === 'focus')) qV.opcoes.push({ id: 'focus', rotulo: `Segue o Focus: PIB da indústria de ${pctL(gInd, 1, true)} ao ano`, focus: gInd });
-    if (gFam != null && !qF.opcoes.some(o => o.id === 'focus')) qF.opcoes.push({ id: 'focus', rotulo: `Segue o Focus: consumo das famílias de ${pctL(gFam, 1, true)} ao ano`, focus: gFam });
+    if (gInd != null && !qV.opcoes.some(o => o.id === 'focus')) qV.opcoes.push({ id: 'focus', rotulo: `Projeção do mercado (Focus): indústria crescendo ${pctL(gInd, 1, true)} ao ano`, focus: gInd });
+    if (gFam != null && !qF.opcoes.some(o => o.id === 'focus')) qF.opcoes.push({ id: 'focus', rotulo: `Projeção do mercado (Focus): consumo crescendo ${pctL(gFam, 1, true)} ao ano`, focus: gFam });
   }
 
   function setupCenarios() {
@@ -1509,7 +1515,7 @@
 
 
   // Expectativas de mercado (boletim Focus/BCB): cartão no topo do simulador
-  // e opção "Segue o Focus" nos cenários de câmbio e de demanda.
+  // e opção "Projeção do mercado (Focus)" nas perguntas de dólar e de demanda.
   function focusVal(ind, ano) { const f = shared().focus; return f && f.indicadores[ind] ? f.indicadores[ind][String(ano)] : null; }
   function focusMedia(ind, ini, fim) {
     const v = []; for (let a = ini; a <= fim; a++) { const x = focusVal(ind, a); if (x != null) v.push(x); }
@@ -1538,9 +1544,9 @@
     box.innerHTML = `<div class="focus-cab"><span class="leitura-tag">O que o mercado espera</span>Boletim Focus (Banco Central), pesquisa de ${d}</div>
       <div class="data-table-wrap"><table class="data-table focus-tab"><thead><tr><th>Indicador</th>${anos.map(a => `<th style="text-align:right">${a}</th>`).join('')}</tr></thead><tbody>`
       + linhas.map(l => `<tr><td>${l[0]}</td>${anos.map(a => { const v = focusVal(l[1], a); return `<td style="text-align:right">${v != null ? l[2](v) : '-'}</td>`; }).join('')}</tr>`).join('')
-      + `</tbody></table></div>${jr}<p class="focus-nota">O dólar e o crescimento esperados também aparecem como opção "Segue o Focus" no Simulador de cenários. Fonte: Focus/BCB. Elaboração: DECAP/FIESP.</p>`;
+      + `</tbody></table></div>${jr}<p class="focus-nota">O dólar e o crescimento esperados também aparecem como opção "Projeção do mercado (Focus)" no Simulador de cenários. Fonte: Focus/BCB. Elaboração: DECAP/FIESP.</p>`;
     const nota = $('#cen-nota-focus');
-    if (nota) nota.innerHTML = `As opções "Segue o Focus" usam as expectativas de mercado do boletim Focus (Banco Central, pesquisa de ${d}), que estão na aba Expectativas de mercado em Dados do setor.`;
+    if (nota) nota.innerHTML = `As opções "Projeção do mercado (Focus)" usam as expectativas de mercado do boletim Focus (Banco Central, pesquisa de ${d}), que estão na aba Expectativas de mercado em Dados do setor.`;
   }
 
   // ---------------------------------------------------------------------
