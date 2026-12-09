@@ -1,0 +1,375 @@
+ano;tema;recorte;coluna;valor;cv
+2021;inovacao;transformacao;Total;9160,0;
+2021;inovacao;transformacao;Que implementaram > Empresas ativas em inovação (1);6541,429;
+2021;inovacao;transformacao;Que implementaram > Inovação de produto e/ou processo de negócios > Total;6493,561;
+2021;inovacao;transformacao;Que implementaram > Inovação de produto e/ou processo de negócios > Produto;4701,659;
+2021;inovacao;transformacao;Que implementaram > Inovação de produto e/ou processo de negócios > Processo de Negócios;5341,392;
+2021;inovacao;transformacao;Que implementaram > Apenas projetos incompletos e/ou abandonados > Total;47,868;
+2021;inovacao;transformacao;Que implementaram > Apenas projetos incompletos e/ou abandonados > Incompletos;36,33;
+2021;inovacao;transformacao;Que implementaram > Apenas projetos incompletos e/ou abandonados > Abandonados;13,538;
+2021;inovacao;setor;Total;672,0;
+2021;inovacao;setor;Que implementaram > Empresas ativas em inovação (1);493,558;
+2021;inovacao;setor;Que implementaram > Inovação de produto e/ou processo de negócios > Total;493,558;
+2021;inovacao;setor;Que implementaram > Inovação de produto e/ou processo de negócios > Produto;415,507;
+2021;inovacao;setor;Que implementaram > Inovação de produto e/ou processo de negócios > Processo de Negócios;296,177;
+2021;inovacao;setor;Que implementaram > Apenas projetos incompletos e/ou abandonados > Total;0,0;
+2021;inovacao;setor;Que implementaram > Apenas projetos incompletos e/ou abandonados > Incompletos;0,0;
+2021;inovacao;setor;Que implementaram > Apenas projetos incompletos e/ou abandonados > Abandonados;0,0;
+2021;obstaculos;transformacao;Total;9160,0;
+2021;obstaculos;transformacao;Que implementaram inovações de produto e/ou processo de negócios > Total;6493,561;
+2021;obstaculos;transformacao;Que implementaram inovações de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Total;3872,778;
+2021;obstaculos;transformacao;Que implementaram inovações de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Instabilidade econômica > Importante;3264,693;
+2021;obstaculos;transformacao;Que implementaram inovações de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Instabilidade econômica > Pouco importante;480,499;
+2021;obstaculos;transformacao;Que implementaram inovações de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Instabilidade econômica > Não importante;127,586;
+2021;obstaculos;transformacao;Que implementaram inovações de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Acirramento da concorrência > Importante;2047,772;
+2021;obstaculos;transformacao;Que implementaram inovações de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Acirramento da concorrência > Pouco importante;1426,42;
+2021;obstaculos;transformacao;Que implementaram inovações de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Acirramento da concorrência > Não importante;398,585;
+2021;obstaculos;transformacao;Que implementaram inovações de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Baixa atratividade da demanda > Importante;1620,469;
+2021;obstaculos;transformacao;Que implementaram inovações de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Baixa atratividade da demanda > Pouco importante;1459,479;
+2021;obstaculos;transformacao;Que implementaram inovações de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Baixa atratividade da demanda > Não importante;792,829;
+2021;obstaculos;transformacao;Que implementaram inovações de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Dificuldades em estabelecer parcerias > Importante;1311,253;
+2021;obstaculos;transformacao;Que implementaram inovações de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Dificuldades em estabelecer parcerias > Pouco importante;1705,124;
+2021;obstaculos;transformacao;Que implementaram inovações de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Dificuldades em estabelecer parcerias > Não importante;856,401;
+2021;obstaculos;transformacao;Que implementaram inovações de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Capacidade limitada dos recursos internos > Importante;2149,882;
+2021;obstaculos;transformacao;Que implementaram inovações de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Capacidade limitada dos recursos internos > Pouco importante;1155,486;
+2021;obstaculos;transformacao;Que implementaram inovações de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Capacidade limitada dos recursos internos > Não importante;567,409;
+2021;obstaculos;transformacao;Que implementaram inovações de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Limitações tecnológicas externas à empresa > Importante;1364,595;
+2021;obstaculos;transformacao;Que implementaram inovações de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Limitações tecnológicas externas à empresa > Pouco importante;1561,308;
+2021;obstaculos;transformacao;Que implementaram inovações de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Limitações tecnológicas externas à empresa > Não importante;946,874;
+2021;obstaculos;transformacao;Que implementaram inovações de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Escassez de recursos públicos > Importante;1935,319;
+2021;obstaculos;transformacao;Que implementaram inovações de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Escassez de recursos públicos > Pouco importante;1183,751;
+2021;obstaculos;transformacao;Que implementaram inovações de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Escassez de recursos públicos > Não importante;753,707;
+2021;obstaculos;transformacao;Que implementaram inovações de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Mudanças nas prioridades estratégicas > Importante;1660,892;
+2021;obstaculos;transformacao;Que implementaram inovações de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Mudanças nas prioridades estratégicas > Pouco importante;1444,283;
+2021;obstaculos;transformacao;Que implementaram inovações de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Mudanças nas prioridades estratégicas > Não importante;767,603;
+2021;obstaculos;setor;Total;672,0;
+2021;obstaculos;setor;Que implementaram inovações de produto e/ou processo de negócios > Total;493,558;
+2021;obstaculos;setor;Que implementaram inovações de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Total;272,432;
+2021;obstaculos;setor;Que implementaram inovações de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Instabilidade econômica > Importante;245,296;
+2021;obstaculos;setor;Que implementaram inovações de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Instabilidade econômica > Pouco importante;27,136;
+2021;obstaculos;setor;Que implementaram inovações de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Instabilidade econômica > Não importante;0,0;
+2021;obstaculos;setor;Que implementaram inovações de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Acirramento da concorrência > Importante;125,215;
+2021;obstaculos;setor;Que implementaram inovações de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Acirramento da concorrência > Pouco importante;122,081;
+2021;obstaculos;setor;Que implementaram inovações de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Acirramento da concorrência > Não importante;25,136;
+2021;obstaculos;setor;Que implementaram inovações de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Baixa atratividade da demanda > Importante;142,527;
+2021;obstaculos;setor;Que implementaram inovações de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Baixa atratividade da demanda > Pouco importante;53,588;
+2021;obstaculos;setor;Que implementaram inovações de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Baixa atratividade da demanda > Não importante;76,317;
+2021;obstaculos;setor;Que implementaram inovações de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Dificuldades em estabelecer parcerias > Importante;104,525;
+2021;obstaculos;setor;Que implementaram inovações de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Dificuldades em estabelecer parcerias > Pouco importante;75,636;
+2021;obstaculos;setor;Que implementaram inovações de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Dificuldades em estabelecer parcerias > Não importante;92,271;
+2021;obstaculos;setor;Que implementaram inovações de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Capacidade limitada dos recursos internos > Importante;150,527;
+2021;obstaculos;setor;Que implementaram inovações de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Capacidade limitada dos recursos internos > Pouco importante;42,293;
+2021;obstaculos;setor;Que implementaram inovações de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Capacidade limitada dos recursos internos > Não importante;79,611;
+2021;obstaculos;setor;Que implementaram inovações de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Limitações tecnológicas externas à empresa > Importante;122,993;
+2021;obstaculos;setor;Que implementaram inovações de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Limitações tecnológicas externas à empresa > Pouco importante;99,462;
+2021;obstaculos;setor;Que implementaram inovações de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Limitações tecnológicas externas à empresa > Não importante;49,977;
+2021;obstaculos;setor;Que implementaram inovações de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Escassez de recursos públicos > Importante;56,463;
+2021;obstaculos;setor;Que implementaram inovações de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Escassez de recursos públicos > Pouco importante;108,9;
+2021;obstaculos;setor;Que implementaram inovações de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Escassez de recursos públicos > Não importante;107,069;
+2021;obstaculos;setor;Que implementaram inovações de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Mudanças nas prioridades estratégicas > Importante;134,528;
+2021;obstaculos;setor;Que implementaram inovações de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Mudanças nas prioridades estratégicas > Pouco importante;111,254;
+2021;obstaculos;setor;Que implementaram inovações de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Mudanças nas prioridades estratégicas > Não importante;26,649;
+2021;ped;transformacao;Total;9160,0;
+2021;ped;transformacao;Que implementaram inovações de produto e/ou processo de negócios > Total;6493,561;
+2021;ped;transformacao;Que implementaram inovações de produto e/ou processo de negócios > Que realizaram dispêndios nas atividades internas de Pesquisa e Desenvolvimento;3092,733;
+2021;ped;setor;Total;672,0;
+2021;ped;setor;Que implementaram inovações de produto e/ou processo de negócios > Total;493,558;
+2021;ped;setor;Que implementaram inovações de produto e/ou processo de negócios > Que realizaram dispêndios nas atividades internas de Pesquisa e Desenvolvimento;237,275;
+2022;inovacao;transformacao;Total;9325,0;0,74
+2022;inovacao;transformacao;Empresas ativas em inovação (1);6539,935;2,26
+2022;inovacao;transformacao;Que implementaram > Inovação de produto e/ou processo de negócios > Total;6382,333;2,35
+2022;inovacao;transformacao;Que implementaram > Inovação de produto e/ou processo de negócios > Produto;4486,63;3,42
+2022;inovacao;transformacao;Que implementaram > Inovação de produto e/ou processo de negócios > Processo de Negócios;5029,867;3,21
+2022;inovacao;transformacao;Que implementaram > Apenas projetos incompletos e/ou abandonados > Total;157,602;26,22
+2022;inovacao;transformacao;Que implementaram > Apenas projetos incompletos e/ou abandonados > Incompletos;145,792;27,45
+2022;inovacao;transformacao;Que implementaram > Apenas projetos incompletos e/ou abandonados > Abandonados;64,777;43,23
+2022;inovacao;setor;Total;690,0;2,75
+2022;inovacao;setor;Empresas ativas em inovação (1);510,661;8,46
+2022;inovacao;setor;Que implementaram > Inovação de produto e/ou processo de negócios > Total;510,661;8,46
+2022;inovacao;setor;Que implementaram > Inovação de produto e/ou processo de negócios > Produto;426,69;10,97
+2022;inovacao;setor;Que implementaram > Inovação de produto e/ou processo de negócios > Processo de Negócios;377,132;12,38
+2022;inovacao;setor;Que implementaram > Apenas projetos incompletos e/ou abandonados > Total;0,0;
+2022;inovacao;setor;Que implementaram > Apenas projetos incompletos e/ou abandonados > Incompletos;0,0;
+2022;inovacao;setor;Que implementaram > Apenas projetos incompletos e/ou abandonados > Abandonados;0,0;
+2022;obstaculos;transformacao;Total;9325,0;0,74
+2022;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Total;6382,333;2,35
+2022;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Total;3098,491;4,82
+2022;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Instabilidade econômica > Importante;2550,194;5,5
+2022;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Instabilidade econômica > Pouco importante;401,85;15,79
+2022;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Instabilidade econômica > Não importante;146,447;27,23
+2022;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Acirramento da concorrência > Importante;1825,444;6,9
+2022;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Acirramento da concorrência > Pouco importante;991,636;9,64
+2022;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Acirramento da concorrência > Não importante;281,411;18,4
+2022;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Baixa atratividade da demanda > Importante;1346,061;8,12
+2022;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Baixa atratividade da demanda > Pouco importante;1187,129;8,86
+2022;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Baixa atratividade da demanda > Não importante;565,301;13,21
+2022;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Dificuldades em estabelecer parcerias > Importante;1058,467;9,68
+2022;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Dificuldades em estabelecer parcerias > Pouco importante;1228,874;8,58
+2022;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Dificuldades em estabelecer parcerias > Não importante;811,151;10,48
+2022;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Capacidade limitada dos recursos internos > Importante;1812,731;6,95
+2022;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Capacidade limitada dos recursos internos > Pouco importante;868,221;10,34
+2022;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Capacidade limitada dos recursos internos > Não importante;417,539;15,32
+2022;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Limitações tecnológicas externas à empresa > Importante;997,766;9,43
+2022;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Limitações tecnológicas externas à empresa > Pouco importante;1403,363;8,19
+2022;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Limitações tecnológicas externas à empresa > Não importante;697,362;11,62
+2022;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Dificuldades para obtenção ou utilização de apoio público para inovação > Importante;1372,556;8,17
+2022;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Dificuldades para obtenção ou utilização de apoio público para inovação > Pouco importante;1000,314;9,68
+2022;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Dificuldades para obtenção ou utilização de apoio público para inovação > Não importante;725,622;11,1
+2022;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Mudanças nas prioridades estratégicas > Importante;1324,567;8,3
+2022;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Mudanças nas prioridades estratégicas > Pouco importante;1166,878;8,92
+2022;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Mudanças nas prioridades estratégicas > Não importante;607,046;12,18
+2022;obstaculos;setor;Total;690,0;2,75
+2022;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Total;510,661;8,46
+2022;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Total;266,006;17,13
+2022;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Instabilidade econômica > Importante;223,258;19,8
+2022;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Instabilidade econômica > Pouco importante;28,296;58,76
+2022;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Instabilidade econômica > Não importante;14,452;89,56
+2022;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Acirramento da concorrência > Importante;178,451;22,92
+2022;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Acirramento da concorrência > Pouco importante;72,103;39,32
+2022;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Acirramento da concorrência > Não importante;15,452;83,76
+2022;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Baixa atratividade da demanda > Importante;169,733;24,07
+2022;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Baixa atratividade da demanda > Pouco importante;80,951;35,11
+2022;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Baixa atratividade da demanda > Não importante;15,321;89,94
+2022;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Dificuldades em estabelecer parcerias > Importante;76,271;37,88
+2022;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Dificuldades em estabelecer parcerias > Pouco importante;128,032;28,49
+2022;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Dificuldades em estabelecer parcerias > Não importante;61,703;41,76
+2022;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Capacidade limitada dos recursos internos > Importante;148,372;26,51
+2022;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Capacidade limitada dos recursos internos > Pouco importante;61,345;39,83
+2022;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Capacidade limitada dos recursos internos > Não importante;56,288;45,34
+2022;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Limitações tecnológicas externas à empresa > Importante;65,368;40,9
+2022;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Limitações tecnológicas externas à empresa > Pouco importante;158,498;25,44
+2022;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Limitações tecnológicas externas à empresa > Não importante;42,139;47,0
+2022;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Dificuldades para obtenção ou utilização de apoio público para inovação > Importante;193,328;21,99
+2022;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Dificuldades para obtenção ou utilização de apoio público para inovação > Pouco importante;27,528;63,97
+2022;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Dificuldades para obtenção ou utilização de apoio público para inovação > Não importante;45,149;47,55
+2022;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Mudanças nas prioridades estratégicas > Importante;101,863;32,73
+2022;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Mudanças nas prioridades estratégicas > Pouco importante;136,847;27,23
+2022;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Mudanças nas prioridades estratégicas > Não importante;27,296;60,28
+2022;ped;transformacao;Total;9325,0;0,74
+2022;ped;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Total;6382,333;2,35
+2022;ped;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que realizaram dispêndios nas atividades internas de Pesquisa e Desenvolvimento;3230,994;4,36
+2022;ped;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Valor (1 000 R$);30761010,065;4,13
+2022;ped;setor;Total;690,0;2,75
+2022;ped;setor;Que implementaram inovação de produto e/ou processo de negócios > Total;510,661;8,46
+2022;ped;setor;Que implementaram inovação de produto e/ou processo de negócios > Que realizaram dispêndios nas atividades internas de Pesquisa e Desenvolvimento;294,799;15,49
+2022;ped;setor;Que implementaram inovação de produto e/ou processo de negócios > Valor (1 000 R$);1785373,937;36,31
+2022;digital;transformacao;Total;9326,0;0,0
+2022;digital;transformacao;Que utilizaram tecnologias digitais avançadas > Total;7894,122;1,53
+2022;digital;transformacao;Que utilizaram tecnologias digitais avançadas > Análise de Big Data > Utilizou;2141,672;6,12
+2022;digital;transformacao;Que utilizaram tecnologias digitais avançadas > Análise de Big Data > Não utilizou;7184,328;1,82
+2022;digital;transformacao;Que utilizaram tecnologias digitais avançadas > Computação em nuvem (serviço pago) > Utilizou;6835,396;2,12
+2022;digital;transformacao;Que utilizaram tecnologias digitais avançadas > Computação em nuvem (serviço pago) > Não utilizou;2490,604;5,82
+2022;digital;transformacao;Que utilizaram tecnologias digitais avançadas > Inteligência Artificial > Utilizou;1594,793;6,84
+2022;digital;transformacao;Que utilizaram tecnologias digitais avançadas > Inteligência Artificial > Não utilizou;7731,207;1,41
+2022;digital;transformacao;Que utilizaram tecnologias digitais avançadas > Internet das coisas > Utilizou;4584,983;3,54
+2022;digital;transformacao;Que utilizaram tecnologias digitais avançadas > Internet das coisas > Não utilizou;4741,017;3,42
+2022;digital;transformacao;Que utilizaram tecnologias digitais avançadas > Manufatura Aditiva > Utilizou;1836,406;5,96
+2022;digital;transformacao;Que utilizaram tecnologias digitais avançadas > Manufatura Aditiva > Não utilizou;7489,594;1,46
+2022;digital;transformacao;Que utilizaram tecnologias digitais avançadas > Robótica > Utilizou;2574,91;5,22
+2022;digital;transformacao;Que utilizaram tecnologias digitais avançadas > Robótica > Não utilizou;6751,09;1,99
+2022;digital;setor;Total;690,0;0,0
+2022;digital;setor;Que utilizaram tecnologias digitais avançadas > Total;571,698;6,76
+2022;digital;setor;Que utilizaram tecnologias digitais avançadas > Análise de Big Data > Utilizou;118,214;30,63
+2022;digital;setor;Que utilizaram tecnologias digitais avançadas > Análise de Big Data > Não utilizou;571,786;6,33
+2022;digital;setor;Que utilizaram tecnologias digitais avançadas > Computação em nuvem (serviço pago) > Utilizou;536,247;7,88
+2022;digital;setor;Que utilizaram tecnologias digitais avançadas > Computação em nuvem (serviço pago) > Não utilizou;153,753;27,47
+2022;digital;setor;Que utilizaram tecnologias digitais avançadas > Inteligência Artificial > Utilizou;121,546;28,78
+2022;digital;setor;Que utilizaram tecnologias digitais avançadas > Inteligência Artificial > Não utilizou;568,454;6,15
+2022;digital;setor;Que utilizaram tecnologias digitais avançadas > Internet das coisas > Utilizou;347,472;14,35
+2022;digital;setor;Que utilizaram tecnologias digitais avançadas > Internet das coisas > Não utilizou;342,528;14,56
+2022;digital;setor;Que utilizaram tecnologias digitais avançadas > Manufatura Aditiva > Utilizou;191,28;22,68
+2022;digital;setor;Que utilizaram tecnologias digitais avançadas > Manufatura Aditiva > Não utilizou;498,72;8,7
+2022;digital;setor;Que utilizaram tecnologias digitais avançadas > Robótica > Utilizou;236,567;18,9
+2022;digital;setor;Que utilizaram tecnologias digitais avançadas > Robótica > Não utilizou;453,433;9,86
+2023;inovacao;transformacao;Total;9542,0;0,93
+2023;inovacao;transformacao;Empresas ativas em inovação (1);6356,999;2,48
+2023;inovacao;transformacao;Que implementaram > Inovação de produto e/ou processo de negócios > Total;6204,052;2,55
+2023;inovacao;transformacao;Que implementaram > Inovação de produto e/ou processo de negócios > Produto;4657,072;3,34
+2023;inovacao;transformacao;Que implementaram > Inovação de produto e/ou processo de negócios > Processo de Negócios;4910,517;3,32
+2023;inovacao;transformacao;Que implementaram > Apenas projetos incompletos e/ou abandonados > Total;152,948;26,63
+2023;inovacao;transformacao;Que implementaram > Apenas projetos incompletos e/ou abandonados > Incompletos;123,918;29,82
+2023;inovacao;transformacao;Que implementaram > Apenas projetos incompletos e/ou abandonados > Abandonados;60,302;43,71
+2023;inovacao;setor;Total;712,0;2,76
+2023;inovacao;setor;Empresas ativas em inovação (1);473,926;9,23
+2023;inovacao;setor;Que implementaram > Inovação de produto e/ou processo de negócios > Total;457,116;9,64
+2023;inovacao;setor;Que implementaram > Inovação de produto e/ou processo de negócios > Produto;351,625;12,88
+2023;inovacao;setor;Que implementaram > Inovação de produto e/ou processo de negócios > Processo de Negócios;360,319;12,51
+2023;inovacao;setor;Que implementaram > Apenas projetos incompletos e/ou abandonados > Total;16,811;84,66
+2023;inovacao;setor;Que implementaram > Apenas projetos incompletos e/ou abandonados > Incompletos;2,0;0,0
+2023;inovacao;setor;Que implementaram > Apenas projetos incompletos e/ou abandonados > Abandonados;14,811;96,09
+2023;obstaculos;transformacao;Total;9542,0;0,93
+2023;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Total;6204,052;2,55
+2023;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Total;2970,869;4,88
+2023;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Instabilidade econômica > Importante;2362,346;5,67
+2023;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Instabilidade econômica > Pouco importante;405,277;15,72
+2023;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Instabilidade econômica > Não importante;203,246;22,6
+2023;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Acirramento da concorrência > Importante;1711,213;6,85
+2023;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Acirramento da concorrência > Pouco importante;891,936;10,29
+2023;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Acirramento da concorrência > Não importante;367,72;16,88
+2023;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Baixa atratividade da demanda > Importante;1234,687;8,36
+2023;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Baixa atratividade da demanda > Pouco importante;1085,409;9,22
+2023;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Baixa atratividade da demanda > Não importante;650,772;12,1
+2023;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Dificuldades em estabelecer parcerias > Importante;982,667;9,64
+2023;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Dificuldades em estabelecer parcerias > Pouco importante;1212,281;8,51
+2023;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Dificuldades em estabelecer parcerias > Não importante;775,92;11,04
+2023;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Capacidade limitada dos recursos internos > Importante;1713,799;7,06
+2023;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Capacidade limitada dos recursos internos > Pouco importante;918,855;9,89
+2023;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Capacidade limitada dos recursos internos > Não importante;338,215;16,3
+2023;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Limitações tecnológicas externas à empresa > Importante;936,209;9,85
+2023;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Limitações tecnológicas externas à empresa > Pouco importante;1368,954;8,04
+2023;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Limitações tecnológicas externas à empresa > Não importante;665,706;11,82
+2023;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Dificuldades para obtenção ou utilização de apoio público para inovação > Importante;1154,191;8,61
+2023;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Dificuldades para obtenção ou utilização de apoio público para inovação > Pouco importante;984,274;9,89
+2023;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Dificuldades para obtenção ou utilização de apoio público para inovação > Não importante;832,404;10,5
+2023;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Mudanças nas prioridades estratégicas > Importante;1271,081;8,46
+2023;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Mudanças nas prioridades estratégicas > Pouco importante;1077,933;9,02
+2023;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Mudanças nas prioridades estratégicas > Não importante;621,855;12,06
+2023;obstaculos;setor;Total;712,0;2,76
+2023;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Total;457,116;9,64
+2023;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Total;271,649;16,11
+2023;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Instabilidade econômica > Importante;208,256;19,9
+2023;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Instabilidade econômica > Pouco importante;51,367;44,63
+2023;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Instabilidade econômica > Não importante;12,026;88,1
+2023;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Acirramento da concorrência > Importante;180,373;21,87
+2023;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Acirramento da concorrência > Pouco importante;79,11;35,71
+2023;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Acirramento da concorrência > Não importante;12,166;88,2
+2023;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Baixa atratividade da demanda > Importante;142,002;24,93
+2023;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Baixa atratividade da demanda > Pouco importante;86,407;34,98
+2023;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Baixa atratividade da demanda > Não importante;43,241;48,77
+2023;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Dificuldades em estabelecer parcerias > Importante;108,148;31,1
+2023;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Dificuldades em estabelecer parcerias > Pouco importante;92,023;30,93
+2023;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Dificuldades em estabelecer parcerias > Não importante;71,479;38,16
+2023;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Capacidade limitada dos recursos internos > Importante;169,349;23,07
+2023;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Capacidade limitada dos recursos internos > Pouco importante;87,419;31,79
+2023;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Capacidade limitada dos recursos internos > Não importante;14,881;96,09
+2023;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Limitações tecnológicas externas à empresa > Importante;92,172;31,67
+2023;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Limitações tecnológicas externas à empresa > Pouco importante;114,877;28,57
+2023;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Limitações tecnológicas externas à empresa > Não importante;64,6;42,31
+2023;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Dificuldades para obtenção ou utilização de apoio público para inovação > Importante;108,193;29,8
+2023;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Dificuldades para obtenção ou utilização de apoio público para inovação > Pouco importante;79,042;36,75
+2023;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Dificuldades para obtenção ou utilização de apoio público para inovação > Não importante;84,414;33,63
+2023;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Mudanças nas prioridades estratégicas > Importante;110,359;28,64
+2023;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Mudanças nas prioridades estratégicas > Pouco importante;99,617;32,32
+2023;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Mudanças nas prioridades estratégicas > Não importante;61,674;41,17
+2023;ped;transformacao;Total;9542,0;0,93
+2023;ped;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Total;6204,052;2,55
+2023;ped;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que realizaram dispêndios nas atividades internas de Pesquisa e Desenvolvimento;3321,404;4,33
+2023;ped;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Valor (1 000 R$);33077052,888;3,37
+2023;ped;setor;Total;712,0;2,76
+2023;ped;setor;Que implementaram inovação de produto e/ou processo de negócios > Total;457,116;9,64
+2023;ped;setor;Que implementaram inovação de produto e/ou processo de negócios > Que realizaram dispêndios nas atividades internas de Pesquisa e Desenvolvimento;276,688;15,34
+2023;ped;setor;Que implementaram inovação de produto e/ou processo de negócios > Valor (1 000 R$);1171068,355;15,6
+2024;inovacao;transformacao;Total;9880,0;1,02
+2024;inovacao;transformacao;Que implementaram > Empresas ativas em inovação (1);6518,502;2,39
+2024;inovacao;transformacao;Que implementaram > Inovação de produto e/ou processo de negócios > Total;6390,7;2,46
+2024;inovacao;transformacao;Que implementaram > Inovação de produto e/ou processo de negócios > Produto;4547,287;3,43
+2024;inovacao;transformacao;Que implementaram > Inovação de produto e/ou processo de negócios > Processo de Negócios;5135,095;3,14
+2024;inovacao;transformacao;Que implementaram > Apenas projetos incompletos e/ou abandonados > Total;127,802;25,04
+2024;inovacao;transformacao;Que implementaram > Apenas projetos incompletos e/ou abandonados > Incompletos;108,591;29,08
+2024;inovacao;transformacao;Que implementaram > Apenas projetos incompletos e/ou abandonados > Abandonados;37,796;34,65
+2024;inovacao;setor;Total;752,0;2,76
+2024;inovacao;setor;Que implementaram > Empresas ativas em inovação (1);420,716;10,54
+2024;inovacao;setor;Que implementaram > Inovação de produto e/ou processo de negócios > Total;420,716;10,54
+2024;inovacao;setor;Que implementaram > Inovação de produto e/ou processo de negócios > Produto;362,738;12,03
+2024;inovacao;setor;Que implementaram > Inovação de produto e/ou processo de negócios > Processo de Negócios;278,891;15,62
+2024;inovacao;setor;Que implementaram > Apenas projetos incompletos e/ou abandonados > Total;0,0;
+2024;inovacao;setor;Que implementaram > Apenas projetos incompletos e/ou abandonados > Incompletos;0,0;
+2024;inovacao;setor;Que implementaram > Apenas projetos incompletos e/ou abandonados > Abandonados;0,0;
+2024;obstaculos;transformacao;Total;9880,0;1,02
+2024;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Total;6390,7;2,46
+2024;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Total;3054,136;4,7
+2024;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Instabilidade econômica > Importante;2501,819;5,39
+2024;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Instabilidade econômica > Pouco importante;340,129;16,3
+2024;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Instabilidade econômica > Não importante;212,187;20,36
+2024;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Acirramento da concorrência > Importante;1802,168;6,56
+2024;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Acirramento da concorrência > Pouco importante;897,127;10,18
+2024;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Acirramento da concorrência > Não importante;354,841;14,39
+2024;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Baixa atratividade da demanda > Importante;1107,826;8,57
+2024;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Baixa atratividade da demanda > Pouco importante;1321,01;8,01
+2024;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Baixa atratividade da demanda > Não importante;625,299;11,75
+2024;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Dificuldades em estabelecer parcerias > Importante;925,135;9,57
+2024;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Dificuldades em estabelecer parcerias > Pouco importante;1341,562;7,84
+2024;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Dificuldades em estabelecer parcerias > Não importante;787,439;10,47
+2024;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Capacidade limitada dos recursos internos > Importante;1844,432;6,61
+2024;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Capacidade limitada dos recursos internos > Pouco importante;890,743;9,3
+2024;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Capacidade limitada dos recursos internos > Não importante;318,96;17,4
+2024;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Limitações tecnológicas externas à empresa > Importante;922,074;9,62
+2024;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Limitações tecnológicas externas à empresa > Pouco importante;1369,855;7,62
+2024;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Limitações tecnológicas externas à empresa > Não importante;762,206;10,89
+2024;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Dificuldades para obtenção ou utilização de apoio público para inovação > Importante;1385,889;7,93
+2024;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Dificuldades para obtenção ou utilização de apoio público para inovação > Pouco importante;862,939;9,59
+2024;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Dificuldades para obtenção ou utilização de apoio público para inovação > Não importante;805,307;10,07
+2024;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Mudanças nas prioridades estratégicas > Importante;1318,906;7,92
+2024;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Mudanças nas prioridades estratégicas > Pouco importante;1196,838;8,33
+2024;obstaculos;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Mudanças nas prioridades estratégicas > Não importante;538,392;12,77
+2024;obstaculos;setor;Total;752,0;2,76
+2024;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Total;420,716;10,54
+2024;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Total;215,278;17,92
+2024;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Instabilidade econômica > Importante;195,982;19,34
+2024;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Instabilidade econômica > Pouco importante;10,265;86,84
+2024;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Instabilidade econômica > Não importante;9,031;96,21
+2024;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Acirramento da concorrência > Importante;145,169;23,85
+2024;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Acirramento da concorrência > Pouco importante;69,109;32,76
+2024;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Acirramento da concorrência > Não importante;1,0;0,0
+2024;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Baixa atratividade da demanda > Importante;83,313;31,6
+2024;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Baixa atratividade da demanda > Pouco importante;87,436;28,76
+2024;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Baixa atratividade da demanda > Não importante;44,529;50,81
+2024;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Dificuldades em estabelecer parcerias > Importante;92,305;30,76
+2024;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Dificuldades em estabelecer parcerias > Pouco importante;76,774;32,8
+2024;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Dificuldades em estabelecer parcerias > Não importante;46,199;42,99
+2024;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Capacidade limitada dos recursos internos > Importante;80,005;34,94
+2024;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Capacidade limitada dos recursos internos > Pouco importante;100,957;26,66
+2024;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Capacidade limitada dos recursos internos > Não importante;34,315;52,29
+2024;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Limitações tecnológicas externas à empresa > Importante;89,968;30,69
+2024;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Limitações tecnológicas externas à empresa > Pouco importante;103,203;28,48
+2024;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Limitações tecnológicas externas à empresa > Não importante;22,107;60,13
+2024;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Dificuldades para obtenção ou utilização de apoio público para inovação > Importante;86,273;30,66
+2024;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Dificuldades para obtenção ou utilização de apoio público para inovação > Pouco importante;72,49;37,09
+2024;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Dificuldades para obtenção ou utilização de apoio público para inovação > Não importante;56,515;54,18
+2024;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Mudanças nas prioridades estratégicas > Importante;131,71;33,76
+2024;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Mudanças nas prioridades estratégicas > Pouco importante;73,536;39,49
+2024;obstaculos;setor;Que implementaram inovação de produto e/ou processo de negócios > Que tiveram dificuldades e/ou obstáculos > Grau de importância das dificuldades e/ou obstáculos > Mudanças nas prioridades estratégicas > Não importante;10,031;66,06
+2024;ped;transformacao;Total;9880,0;1,02
+2024;ped;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Total;6390,7;2,46
+2024;ped;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Que realizaram dispêndios nas atividades internas de Pesquisa e Desenvolvimento;3292,074;4,2
+2024;ped;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Valor (1 000 R$);34151405,789;2,8
+2024;ped;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Percentual aproximado do valor dos dispêndios nas atividades internas de P&D em 2024 > Recursos próprios;85,667;2,45
+2024;ped;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Percentual aproximado do valor dos dispêndios nas atividades internas de P&D em 2024 > Financiamento público;8,607;12,01
+2024;ped;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Percentual aproximado do valor dos dispêndios nas atividades internas de P&D em 2024 > Financiamento privado;4,011;23,13
+2024;ped;transformacao;Que implementaram inovação de produto e/ou processo de negócios > Percentual aproximado do valor dos dispêndios nas atividades internas de P&D em 2024 > Financiamento procedente do exterior;1,715;14,44
+2024;ped;setor;Total;752,0;2,76
+2024;ped;setor;Que implementaram inovação de produto e/ou processo de negócios > Total;420,716;10,54
+2024;ped;setor;Que implementaram inovação de produto e/ou processo de negócios > Que realizaram dispêndios nas atividades internas de Pesquisa e Desenvolvimento;223,461;17,61
+2024;ped;setor;Que implementaram inovação de produto e/ou processo de negócios > Valor (1 000 R$);984998,358;13,38
+2024;ped;setor;Que implementaram inovação de produto e/ou processo de negócios > Percentual aproximado do valor dos dispêndios nas atividades internas de P&D em 2024 > Recursos próprios;88,931;14,23
+2024;ped;setor;Que implementaram inovação de produto e/ou processo de negócios > Percentual aproximado do valor dos dispêndios nas atividades internas de P&D em 2024 > Financiamento público;0,305;0,0
+2024;ped;setor;Que implementaram inovação de produto e/ou processo de negócios > Percentual aproximado do valor dos dispêndios nas atividades internas de P&D em 2024 > Financiamento privado;2,983;19,72
+2024;ped;setor;Que implementaram inovação de produto e/ou processo de negócios > Percentual aproximado do valor dos dispêndios nas atividades internas de P&D em 2024 > Financiamento procedente do exterior;7,781;30,73
+2024;digital;transformacao;Total;9881,84;1,0
+2024;digital;transformacao;Que utilizaram tecnologias digitais avançadas > Total;8794,665;1,47
+2024;digital;transformacao;Que utilizaram tecnologias digitais avançadas > Análise de Big Data > Utilizou;2758,468;4,72
+2024;digital;transformacao;Que utilizaram tecnologias digitais avançadas > Análise de Big Data > Não utilizou;7123,372;2,17
+2024;digital;transformacao;Que utilizaram tecnologias digitais avançadas > Computação em nuvem (serviço pago) > Utilizou;7615,636;1,97
+2024;digital;transformacao;Que utilizaram tecnologias digitais avançadas > Computação em nuvem (serviço pago) > Não utilizou;2266,204;6,08
+2024;digital;transformacao;Que utilizaram tecnologias digitais avançadas > Inteligência Artificial > Utilizou;4125,28;3,63
+2024;digital;transformacao;Que utilizaram tecnologias digitais avançadas > Inteligência Artificial > Não utilizou;5756,56;2,88
+2024;digital;transformacao;Que utilizaram tecnologias digitais avançadas > Internet das coisas > Utilizou;4908,844;3,24
+2024;digital;transformacao;Que utilizaram tecnologias digitais avançadas > Internet das coisas > Não utilizou;4972,996;3,31
+2024;digital;transformacao;Que utilizaram tecnologias digitais avançadas > Manufatura Aditiva > Utilizou;2045,171;5,07
+2024;digital;transformacao;Que utilizaram tecnologias digitais avançadas > Manufatura Aditiva > Não utilizou;7836,669;1,81
+2024;digital;transformacao;Que utilizaram tecnologias digitais avançadas > Robótica > Utilizou;3040,286;4,34
+2024;digital;transformacao;Que utilizaram tecnologias digitais avançadas > Robótica > Não utilizou;6841,554;2,33
+2024;digital;setor;Total;752,0;2,48
+2024;digital;setor;Que utilizaram tecnologias digitais avançadas > Total;694,867;3,88
+2024;digital;setor;Que utilizaram tecnologias digitais avançadas > Análise de Big Data > Utilizou;119,247;26,14
+2024;digital;setor;Que utilizaram tecnologias digitais avançadas > Análise de Big Data > Não utilizou;632,753;5,78
+2024;digital;setor;Que utilizaram tecnologias digitais avançadas > Computação em nuvem (serviço pago) > Utilizou;573,568;6,71
+2024;digital;setor;Que utilizaram tecnologias digitais avançadas > Computação em nuvem (serviço pago) > Não utilizou;178,432;21,33
+2024;digital;setor;Que utilizaram tecnologias digitais avançadas > Inteligência Artificial > Utilizou;276,175;15,07
+2024;digital;setor;Que utilizaram tecnologias digitais avançadas > Inteligência Artificial > Não utilizou;475,825;9,59
+2024;digital;setor;Que utilizaram tecnologias digitais avançadas > Internet das coisas > Utilizou;306,312;14,17
+2024;digital;setor;Que utilizaram tecnologias digitais avançadas > Internet das coisas > Não utilizou;445,688;10,36
+2024;digital;setor;Que utilizaram tecnologias digitais avançadas > Manufatura Aditiva > Utilizou;241,533;16,54
+2024;digital;setor;Que utilizaram tecnologias digitais avançadas > Manufatura Aditiva > Não utilizou;510,467;8,77
+2024;digital;setor;Que utilizaram tecnologias digitais avançadas > Robótica > Utilizou;314,669;13,51
+2024;digital;setor;Que utilizaram tecnologias digitais avançadas > Robótica > Não utilizou;437,331;10,5

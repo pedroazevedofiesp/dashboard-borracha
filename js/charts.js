@@ -480,18 +480,23 @@
   // ---------------------------------------------------------------------
   function hBarChart(container, opts) {
     container.innerHTML = '';
-    const { items, formatVal = fmt.compact, reference, rowHeight = 26, onClick, tooltipExtra } = opts;
+    const { items, formatVal = fmt.compact, reference, rowHeight = 26, onClick, tooltipExtra, labelWidth = 138 } = opts;
     if (!items.length) {
       container.innerHTML = '<div class="empty-note">Sem dados disponíveis.</div>';
       return;
     }
     const width = 600;
-    const margin = { top: reference ? 24 : 10, right: 56, bottom: 22, left: 138 };
+    const margin = { top: reference ? 24 : 10, right: 56, bottom: 22, left: labelWidth };
     const innerW = width - margin.left - margin.right;
     const innerH = items.length * rowHeight;
     const height = margin.top + innerH + margin.bottom;
 
-    const values = items.map(i => i.value || 0).concat(reference ? [reference.value] : []);
+    // it.marker (opcional): valor de comparação desenhado como traço vertical
+    // sobre a barra (ex.: média da indústria); markerLabel nomeia no tooltip.
+    const { markerLabel = 'Comparação' } = opts;
+    const values = items.map(i => i.value || 0)
+      .concat(items.map(i => i.marker).filter(v => v != null))
+      .concat(reference ? [reference.value] : []);
     const ticks = niceTicks(Math.min(0, ...values), Math.max(...values, 1), 4);
     const xLo = ticks[0], xHi = ticks[ticks.length - 1];
     const xScale = v => margin.left + ((v - xLo) / (xHi - xLo || 1)) * innerW;
@@ -521,13 +526,23 @@
         fill: it.color || 'var(--series-1)', rx: 2, class: 'bar-mark',
       }));
 
-      const val = svgEl('text', { x: x1 + 6, y: yc + 3, 'text-anchor': 'start', class: 'hbar-val' });
+      let xVal = x1;
+      if (it.marker != null) {
+        const xm = xScale(it.marker);
+        svg.appendChild(svgEl('line', {
+          x1: xm, x2: xm, y1: yc - barH / 2 - 3, y2: yc + barH / 2 + 3,
+          stroke: 'var(--text-primary)', 'stroke-width': 2.5, class: 'hbar-marker',
+        }));
+        xVal = Math.max(x1, xm);
+      }
+      const val = svgEl('text', { x: xVal + 6, y: yc + 3, 'text-anchor': 'start', class: 'hbar-val' });
       val.textContent = formatVal(it.value);
       svg.appendChild(val);
 
       const hit = svgEl('rect', { x: margin.left, y, width: innerW, height: rowHeight, class: 'hit-area', tabindex: 0 });
       hit.style.cursor = onClick ? 'pointer' : 'default';
-      const rows = [{ label: it.label, color: it.color, value: formatVal(it.value) }];
+      const rows = [{ label: it.seriesLabel || it.label, color: it.color, value: formatVal(it.value) }];
+      if (it.marker != null) rows.push({ label: markerLabel, color: 'var(--text-primary)', value: formatVal(it.marker) });
       if (tooltipExtra) rows.push(...tooltipExtra(it));
       const onEnter = (evt) => {
         const pos = clientPosFromEvent(evt, hit);

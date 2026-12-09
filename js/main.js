@@ -476,6 +476,7 @@
     'cempre-mapa': 'CEMPRE/IBGE', 'cempre-serie': 'CEMPRE/IBGE', 'cempre-sal': 'CEMPRE/IBGE',
     'ee-chart-porte': 'RAIS/MTE', 'ee-chart-export-uf': 'Comexstat',
     'ee-chart-produtividade': 'PIA/IBGE', 'ee-chart-producao-emprego': 'PIM-PF/IBGE e RAIS/MTE',
+    'ee-chart-inovacao-taxa': 'PINTEC Semestral/IBGE', 'ee-chart-inovacao-digital': 'PINTEC Semestral/IBGE', 'ee-chart-inovacao-obstaculos': 'PINTEC Semestral/IBGE',
     'chart-ei-consumo': 'EPE', 'rank-ei-composicao': 'EPE',
     'rank-ei-custo-estados': 'ANEEL', 'chart-ei-custo-tempo': 'ANEEL', 'table-ei-dados': 'EPE e ANEEL',
   };
@@ -2281,6 +2282,80 @@
   // nem regressão), pensados pra quem não é economista de formação. Nos
   // rankings, estados sem dado são excluídos em vez de aparecer zerados.
   // ---------------------------------------------------------------------
+  // Inovação (PINTEC Semestral/IBGE): só existe para a divisão borracha e
+  // plástico e para empresas com 100+ pessoas ocupadas, então é o mesmo dado
+  // em qualquer segmento. Devolve a frase para o panorama (ou null sem dado).
+  const NOMES_OBSTACULO = {
+    'Dificuldades para obtenção ou utilização de apoio público para inovação': 'Acesso a apoio público',
+    'Capacidade limitada dos recursos internos': 'Recursos internos limitados',
+    'Limitações tecnológicas externas à empresa': 'Limitações tecnológicas externas',
+    'Mudanças nas prioridades estratégicas': 'Mudança de prioridades',
+    'Dificuldades em estabelecer parcerias': 'Dificuldade de parcerias',
+    'Acirramento da concorrência': 'Concorrência mais acirrada',
+    'Baixa atratividade da demanda': 'Demanda pouco atrativa',
+    'Escassez de recursos públicos': 'Escassez de recursos públicos',
+  };
+  function renderInovacao(inov) {
+    const wrap = $('#ee-inovacao-wrap');
+    if (!inov || !inov.serie || !inov.serie.length) { wrap.hidden = true; return null; }
+    wrap.hidden = false;
+    const ROT_S = 'Borracha e plástico', ROT_T = 'Indústria de transformação';
+    const serie = inov.serie, ult = last(serie), pri = serie[0];
+    const pct = v => fmt.pct(v);
+
+    barChart($('#ee-chart-inovacao-taxa'), {
+      categories: serie.map(r => r.ano), formatY: pct, height: 240,
+      series: [
+        { label: ROT_S, color: 'var(--series-3)', values: serie.map(r => r.setor.taxa) },
+        { label: ROT_T, color: 'var(--series-2)', values: serie.map(r => r.transformacao.taxa) },
+      ],
+    });
+
+    const lista = (itens, nome) => itens.filter(i => i.setor != null).map(i => ({
+      label: nome(i.nome), seriesLabel: ROT_S, value: i.setor, marker: i.transformacao, color: 'var(--series-3)',
+    }));
+    const dig = inov.digital;
+    if (dig) {
+      $('#ee-inovacao-digital-title').textContent = `Uso de tecnologias digitais avançadas em ${dig.ano}`;
+      hBarChart($('#ee-chart-inovacao-digital'), {
+        items: lista(dig.itens, n => n), formatVal: pct, markerLabel: ROT_T, labelWidth: 160,
+      });
+    }
+    const ob = inov.obstaculos;
+    $('#ee-inovacao-obstaculos-title').textContent = `Obstáculos apontados como importantes em ${ob.ano}`;
+    hBarChart($('#ee-chart-inovacao-obstaculos'), {
+      items: lista(ob.itens, n => NOMES_OBSTACULO[n] || n), formatVal: pct, markerLabel: ROT_T, labelWidth: 190,
+    });
+
+    const s = ult.setor, t = ult.transformacao;
+    const dif = s.taxa - t.taxa;
+    $('#ee-analise-inovacao').innerHTML =
+      `Em ${ult.ano}, <strong>${fmt.full1(s.taxa)}%</strong> das empresas de borracha e plástico com 100 ou mais pessoas ocupadas inovaram em produto ou processo, `
+      + `${Math.abs(dif) < 1 ? 'praticamente o mesmo que' : `${fmt.full1(Math.abs(dif))} p.p. ${dif < 0 ? 'abaixo' : 'acima'} d`}a indústria de transformação (${fmt.full1(t.taxa)}%). `
+      + (pri !== ult ? `Em ${pri.ano}, eram ${fmt.full1(pri.setor.taxa)}%. ` : '')
+      + (s.ped_pct_inovadoras != null ? `Entre as que inovaram, ${fmt.full1(s.ped_pct_inovadoras)}% fizeram pesquisa e desenvolvimento próprio (${fmt.full1(t.ped_pct_inovadoras)}% na indústria). ` : '')
+      + `O IBGE só publica esses dados para a divisão borracha e plástico, por isso eles não mudam com o segmento selecionado.`;
+
+    const frases = [];
+    const juntar = xs => xs.length > 1 ? xs.slice(0, -1).join(', ') + ' e ' + last(xs) : xs[0];
+    if (dig) {
+      const comGap = dig.itens.filter(i => i.setor != null && i.transformacao != null).map(i => ({ ...i, gap: i.setor - i.transformacao }));
+      const acima = comGap.filter(i => i.gap >= 5).sort((a, b) => b.gap - a.gap);
+      const abaixo = comGap.filter(i => i.gap <= -5).sort((a, b) => a.gap - b.gap);
+      if (acima.length) frases.push(`Na tecnologia digital, o setor está à frente da média da indústria em ${juntar(acima.map(i => i.nome.toLowerCase()))}`
+        + (abaixo.length ? `, mas fica atrás em ${juntar(abaixo.map(i => i.nome.toLowerCase()))}.` : '.'));
+      else if (abaixo.length) frases.push(`Na tecnologia digital, o setor está atrás da média da indústria em ${juntar(abaixo.map(i => i.nome.toLowerCase()))}.`);
+    }
+    const topOb = ob.itens.find(i => i.setor != null);
+    if (topOb) frases.push(`O obstáculo mais citado é ${(NOMES_OBSTACULO[topOb.nome] || topOb.nome).toLowerCase()} (${fmt.full1(topOb.setor)}% das inovadoras).`);
+    frases.push('Pesquisa amostral: diferenças de poucos pontos entre o setor e a indústria podem estar dentro da margem de erro.');
+    $('#ee-evidence-inovacao').innerHTML = frases.join(' ');
+
+    return {
+      bullet: `Em ${ult.ano}, ${fmt.full1(s.taxa)}% das empresas de borracha e plástico com 100 ou mais pessoas ocupadas inovaram, contra ${fmt.full1(t.taxa)}% na indústria de transformação.`,
+    };
+  }
+
   function renderEstudosEspeciais() {
     const s = csS();
     const sh = shared();
@@ -2486,6 +2561,8 @@
       ? `Com base 100 em ${catRodrik[0]}, o emprego do segmento está em <strong>${fmt.full1(ultEmprego.valor)}</strong> (${ultEmprego.ano}) e a ${prodRotulo} em <strong>${fmt.full1(ultProd.valor)}</strong> (${ultProd.ano}).`
       : '';
 
+    const inov = renderInovacao(sh.inovacao);
+
     // Panorama do setor: parágrafo de abertura com dados de todo o painel
     // (produção, financeiro, emprego, CAGED, comex, BNDES), não só das 5
     // leituras abaixo, seguido de uma frase de transição e dos achados em
@@ -2521,7 +2598,9 @@
         ? `O comércio exterior do segmento é residual (${fmt.usd(comexFechado.exportacao_usd)} exportados e ${fmt.usd(comexFechado.importacao_usd)} importados em ${comexFechado.ano}). `
         : `O comércio exterior fechou ${comexFechado.ano} em ${saldoComexFechado >= 0 ? 'superávit' : 'déficit'} de ${fmt.usd(Math.abs(saldoComexFechado))}. `)
       + (grandePctBn != null ? `No crédito do BNDES, empresas de grande porte respondem por ${fmt.full1(grandePctBn)}% do total desembolsado ao segmento. ` : '')
-      + `As cinco leituras abaixo detalham a concorrência externa, o crédito e o investimento, a estrutura do setor, a produtividade e a relação entre produção e emprego, cada uma com gráfico e dado próprios.`;
+      + (inov
+        ? `As seis leituras abaixo detalham a concorrência externa, o crédito e o investimento, a estrutura do setor, a produtividade, a relação entre produção e emprego e a inovação, cada uma com gráfico e dado próprios.`
+        : `As cinco leituras abaixo detalham a concorrência externa, o crédito e o investimento, a estrutura do setor, a produtividade e a relação entre produção e emprego, cada uma com gráfico e dado próprios.`);
 
     const bullets = [];
     if (topExp && !residual) bullets.push(`<strong>${topExp.label}</strong> é o estado mais exposto ao choque de importação chinesa, com indicador de ${fmt.full1(topExp.value)} p.p., num contexto em que a China ganhou ${fmt.full1(choqueNacional)} p.p. de participação nas importações do setor desde ${anoChinaBase}.`);
@@ -2529,6 +2608,7 @@
     if (!residual && exportUf[0] && topExportShare != null) bullets.push(`A exportação é concentrada, com <strong>${exportUf[0].nome_uf}</strong> respondendo por ${fmt.full1(topExportShare)}% do valor exportado em ${anoExpUf}.`);
     if (maiorQueda != null && maiorAlta != null) bullets.push(`A produtividade do grupo ${grupo} já oscilou de ${fmt.full1(maiorQueda)}% a +${fmt.full1(maiorAlta)}% de um ano para o outro.`);
     if (ultEmprego && ultProd) bullets.push(`Com base 100 em ${catRodrik[0]}, o emprego do segmento está em ${fmt.full1(ultEmprego.valor)} e a ${prodRotulo} em ${fmt.full1(ultProd.valor)}.`);
+    if (inov) bullets.push(inov.bullet);
     $('#ee-sumario-bullets').innerHTML = bullets.map(b => `<li>${b}</li>`).join('');
   }
 
@@ -2628,6 +2708,7 @@
       ['Mercado doméstico', 'PIA-Produto/IBGE e Comexstat', s0.mercado ? anos(s0.mercado.yearly) : '-'],
       ['BNDES', 'BNDES', anos(s0.bndes.yearly)],
       ['Cadeia produtiva', 'Contas Nacionais/IBGE', anos(data.cadeia.produto.oferta)],
+      ...(data.shared.inovacao ? [['Inovação', 'PINTEC Semestral/IBGE', `${data.shared.inovacao.anos[0]}–${last(data.shared.inovacao.anos)}`]] : []),
       ['Energia industrial', 'EPE e ANEEL', '2012 em diante'],
       ['Preços e câmbio', 'IBGE (IPCA, IPP) e BCB', `1990–${last(data.shared.macro).ano}`],
     ];
@@ -2641,6 +2722,7 @@
       `A produção física cobre a divisão borracha e plástico (o IBGE não publica só borracha); alguns gráficos financeiros usam o grupo ${sc.grupo_cnae}, que inclui pneus novos, e estão sinalizados.`,
       'A RAIS muda de metodologia em 2022 e a PIA-Empresa em 2024 (nova série): compare com cautela os anos de transição.',
       margemFormula(),
+      'Inovação (PINTEC Semestral): cobre só empresas industriais com 100 ou mais pessoas ocupadas e a divisão borracha e plástico inteira; não é comparável com a PINTEC trienal (até 2017).',
       'Simulador de cenários: resultados ilustrativos, não são previsões.',
     ];
     $('#referencias-notas').innerHTML = notas.map(t => `<p class="pdi-note">• ${t}</p>`).join('');
@@ -3317,7 +3399,7 @@
     { target: 'block-bndes', title: 'BNDES', sub: 'Desembolsos por UF, porte e instrumento.' },
     { target: 'block-decom', title: 'DECOM', sub: 'Medidas de defesa comercial em vigor.', opcional: () => temDecom() },
     { target: 'block-focus', title: 'Expectativas de mercado', sub: 'Selic, IPCA, dólar e PIB esperados pelo mercado (boletim Focus/BCB).', opcional: () => !!(state.data && shared().focus) },
-    { target: 'block-estudos-especiais', title: 'Estudos especiais', sub: 'Panorama do setor: concorrência, crédito, estrutura, produtividade e emprego.' },
+    { target: 'block-estudos-especiais', title: 'Estudos especiais', sub: 'Panorama do setor: concorrência, crédito, estrutura, produtividade, emprego e inovação.' },
     { target: 'block-gargalos', semNumero: true, title: 'Gargalos do setor', sub: 'Pontos identificados a partir dos dados.' },
   ];
   function secoesVisiveis() {

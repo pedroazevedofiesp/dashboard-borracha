@@ -1476,6 +1476,95 @@ def build_focus():
         ind.setdefault(r.indicador, {})[str(int(r.ano))] = to_num(r.mediana)
     return {'data': str(df['data_boletim'].iloc[0]), 'indicadores': ind}
 
+
+def build_inovacao():
+    """PINTEC Semestral (IBGE): divisão do setor x indústria de transformação.
+
+    Só empresas com 100 ou mais pessoas ocupadas; menor recorte é a divisão CNAE.
+    Percentuais calculados aqui sobre o total de empresas (ou de inovadoras,
+    para obstáculos e P&D). cv = coeficiente de variação do IBGE (%) da linha do setor.
+    """
+    arq = SRC_DIR / f'PINTEC_Semestral_{ROTULO_ARQUIVO}.csv'
+    if not arq.exists():
+        return None
+    df = read_csv(arq.name)
+
+    def tab(tema, ano, recorte):
+        s = df[(df['tema'] == tema) & (df['ano'] == ano) & (df['recorte'] == recorte)]
+        return {r.coluna: (to_num(r.valor), to_num(r.cv)) for r in s.itertuples(index=False)}
+
+    def pega(t, *padroes):
+        for k, v in t.items():
+            if all(re.search(p, k, re.I) for p in padroes):
+                return v
+        return (None, None)
+
+    def pct(a, b):
+        return round(a / b * 100, 1) if a is not None and b else None
+
+    anos = sorted(int(a) for a in df.loc[df['tema'] == 'inovacao', 'ano'].unique())
+    serie = []
+    for ano in anos:
+        linha = {'ano': ano}
+        for rec in ('setor', 'transformacao'):
+            t = tab('inovacao', ano, rec)
+            tot = pega(t, r'^Total$')[0]
+            inov, cv = pega(t, r'produto e/ou processo', r'> Total$')
+            linha[rec] = {
+                'empresas': tot,
+                'inovadoras': inov,
+                'taxa': pct(inov, tot),
+                'taxa_produto': pct(pega(t, r'> Produto$')[0], tot),
+                'taxa_processo': pct(pega(t, r'> Processo de Neg')[0], tot),
+                'cv': cv,
+            }
+            p = tab('ped', ano, rec)
+            ped, ped_cv = pega(p, r'atividades internas de Pesquisa')
+            linha[rec]['ped_pct_inovadoras'] = pct(ped, inov)
+            linha[rec]['ped_cv'] = ped_cv
+            linha[rec]['ped_valor_mil'] = pega(p, r'Valor \(1 ?000 R\$\)')[0]
+        serie.append(linha)
+
+    ult = anos[-1]
+    obst = []
+    for rec in ('setor', 'transformacao'):
+        t = tab('obstaculos', ult, rec)
+        inov = pega(t, r'^Que implementaram', r'> Total$')[0]
+        for k, (v, cv) in t.items():
+            if k.endswith('> Importante'):
+                nome = k.split(' > ')[-2]
+                item = next((o for o in obst if o['nome'] == nome), None)
+                if item is None:
+                    item = {'nome': nome}
+                    obst.append(item)
+                item[rec] = pct(v, inov)
+                if rec == 'setor':
+                    item['cv'] = cv
+    obst.sort(key=lambda o: -(o.get('setor') or 0))
+
+    anos_dig = sorted(int(a) for a in df.loc[df['tema'] == 'digital', 'ano'].unique())
+    digital = None
+    if anos_dig:
+        ad = anos_dig[-1]
+        itens = []
+        for rec in ('setor', 'transformacao'):
+            t = tab('digital', ad, rec)
+            tot = pega(t, r'^Total$')[0]
+            for k, (v, cv) in t.items():
+                if k.endswith('> Utilizou'):
+                    nome = k.split(' > ')[-2].replace(' (serviço pago)', '')
+                    item = next((o for o in itens if o['nome'] == nome), None)
+                    if item is None:
+                        item = {'nome': nome}
+                        itens.append(item)
+                    item[rec] = pct(v, tot)
+                    if rec == 'setor':
+                        item['cv'] = cv
+        itens.sort(key=lambda o: -(o.get('setor') or 0))
+        digital = {'ano': ad, 'anos': anos_dig, 'itens': itens}
+
+    return {'anos': anos, 'serie': serie, 'obstaculos': {'ano': ult, 'itens': obst}, 'digital': digital}
+
 # ---------------------------------------------------------------------------
 # Simulador de mercado doméstico (projeção do consumo aparente)
 # ---------------------------------------------------------------------------
@@ -1771,6 +1860,7 @@ def main():
             'producao': {'indice': producao_indice, 'comparativos': build_producao_comparativos()},
             'comex_externas': build_comex_externas(),
             'focus': build_focus(),
+            'inovacao': build_inovacao(),
             'financeiro': {'grupo': fin_grupo, 'por_cnae_2024': fin_por_cnae,
                            'indicadores': indicadores},
             'simulador_impacto': build_simulador_impacto(indicadores, cadeia, macro),

@@ -29,6 +29,7 @@ Tudo o que muda de um setor para outro está em `2_Scripts/config_setor.R`.
 | `obter_pia_produto.R` | IBGE, PIA-Produto (valor da produção por produto): API do SIDRA de 2014 em diante (tabelas 7752 e 10476); arquivos do servidor ftp.ibge.gov.br para 2007–2013 | nenhuma | anual |
 | `obter_comex.R` | API do Comex Stat | nenhuma | mensal |
 | `processar_comex_municipio.py` | Base bruta do Comex Stat por município (`EXP_/IMP_<ano>_MUN.csv`, ~150 MB/ano, em `1_Dados_Manuais_XLS/comexstat/mun/`, mais `UF_MUN.csv`): exportação e importação por município da empresa, por SH4. Converte os prefixos de UF do MDIC (SP, GO, MS, DF) para o código IBGE | nenhuma | anual |
+| `obter_pintec_semestral.py` | IBGE, PINTEC Semestral: planilhas por atividade (CNAE) no servidor ftp.ibge.gov.br, uma pasta por ano (2021 em diante). Lê inovação, obstáculos, P&D e tecnologias digitais da divisão do setor (`pintec_linha` em `config_setor.R`) e da indústria de transformação. Grava `PINTEC_Semestral_<Rotulo>.csv` | nenhuma | anual (o IBGE publica cada edição no ano seguinte) |
 | `processar_comex_bruto.py` | Base bruta do Comex Stat (arquivos `EXP_/IMP_<ano>.csv` de balanca.mdic.gov.br, ~250 MB/ano, em `1_Dados_Manuais_XLS/comexstat/`): visão mensal, CIF, série por NCM e cestas fora do setor (`cestas_externas` em `config_setor.R`). Alternativa à API quando ela está fora do ar | nenhuma | mensal |
 | `obter_comtrade.R` | API do UN Comtrade | `COMTRADE_API_KEY` | semestral |
 | `obter_bndes.R` | CSVs do portal de dados abertos do BNDES | nenhuma | trimestral |
