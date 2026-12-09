@@ -1380,6 +1380,21 @@ def build_municipios(codes):
         cx_itens.sort(key=lambda x: -x['exp'])
         for pos, x in enumerate(cx_itens, start=1):
             x['pos_exp'] = pos if x['exp'] else None
+        # Principais destinos (exportação) e origens (importação) do ano, por município
+        cp = _mun_csv('Comex_Municipio_Paises')
+        if cp is not None and len(cp):
+            cp = cp[cp['cesta'].astype(str).isin(codes) & (cp['ano'] == ano_cx)]
+            cp = cp.assign(id_municipio=cp['id_municipio'].astype(str).str.zfill(7))
+            g = cp.groupby(['id_municipio', 'fluxo', 'pais'], as_index=False)['fob_usd'].sum()
+            top = {}
+            for (m7, fl), sub in g.groupby(['id_municipio', 'fluxo']):
+                sub = sub.sort_values('fob_usd', ascending=False)
+                tot = float(sub['fob_usd'].sum())
+                top[(m7, fl)] = [{'pais': r.pais, 'usd': float(r.fob_usd), 'pct': round(r.fob_usd / tot * 100, 1) if tot else None}
+                                 for r in sub.head(3).itertuples(index=False) if r.fob_usd > 0]
+            for x in cx_itens:
+                x['destinos'] = top.get((x['id'], 'Exportação'), [])
+                x['origens'] = top.get((x['id'], 'Importação'), [])
         por_id = {x['id']: x for x in cx_itens}
         for it in itens:
             c = por_id.get(it['id'])
@@ -1387,7 +1402,46 @@ def build_municipios(codes):
             it['imp'] = c['imp'] if c else 0.0
             it['pos_exp'] = c['pos_exp'] if c else None
         comex = {'ano': ano_cx, 'itens': cx_itens, 'total_exp': float(exp.sum()), 'total_imp': float(imp.sum())}
-    return {'ano': ano, 'ano_remun': ano_rem, 'itens': itens, 'comex': comex}
+    rotatividade = _rotatividade_municipios(codes, itens)
+    return {'ano': ano, 'ano_remun': ano_rem, 'itens': itens, 'comex': comex, 'rotatividade': rotatividade}
+
+
+def _indicadores_rot(ativos, adm, desl, a12, tempo):
+    """Rotatividade (padrão DIEESE: menor entre admissões e desligamentos sobre o
+    emprego médio do ano), retenção (% dos ativos em 31/12 com 12 meses ou mais
+    no emprego) e tempo médio no emprego dos ativos, em meses."""
+    inicio = ativos - adm + desl
+    medio = (ativos + inicio) / 2
+    return {
+        'vinculos': int(ativos),
+        'rotatividade': round(min(adm, desl) / medio * 100, 1) if medio > 0 else None,
+        'retencao': round(a12 / ativos * 100, 1) if ativos else None,
+        'tempo_medio': round(tempo / ativos, 1) if ativos else None,
+    }
+
+
+def _rotatividade_municipios(codes, itens):
+    """RAIS (vínculos): rotatividade e retenção do segmento e da indústria de
+    transformação por município, mais as referências do segmento por UF e no Brasil."""
+    rot = _mun_csv('RAIS_Municipio_Rotatividade')
+    if rot is None or not len(rot):
+        return None
+    ano = int(rot['ano'].max())
+    r = rot[rot['ano'] == ano]
+    cols = ['vinculos_ativos', 'admissoes', 'desligamentos', 'ativos_12m_mais', 'tempo_emprego_meses_total']
+    ind_rot = lambda v: _indicadores_rot(*(float(v[c]) for c in cols))
+    seg = r[r['recorte'].isin(codes)].groupby('municipio6')[cols].sum()
+    ind = r[r['recorte'] == 'ind_transformacao'].groupby('municipio6')[cols].sum()
+    for it in itens:
+        m = it['m6']
+        it['rot'] = ind_rot(seg.loc[m]) if m in seg.index else None
+        it['rot_ind'] = ind_rot(ind.loc[m]) if m in ind.index else None
+    seg_uf = seg.groupby(seg.index.str[:2]).sum()
+    return {
+        'ano': ano,
+        'uf': {uf: ind_rot(v) for uf, v in seg_uf.iterrows()},
+        'brasil': ind_rot(seg.sum()),
+    }
 
 
 # ---------------------------------------------------------------------------

@@ -1418,6 +1418,25 @@
           + (dSal != null ? `<br><strong class="${dSal >= 0 ? 'emp-txt-bom' : 'emp-txt-ruim'}">Sua empresa paga ${pctL(Math.abs(dSal), 0)} ${dSal >= 0 ? 'acima' : 'abaixo'} da média do segmento na cidade</strong>` : ''),
         `RAIS/MTE ${anoRem}, remuneração de dezembro, a preços de ${refPreco}`));
     }
+    // Rotatividade e retenção (RAIS, vínculos do ano): só com base mínima de empregos,
+    // senão poucas contratações mudam muito a taxa.
+    const rotRef = mun.rotatividade;
+    if (rotRef && m.rot) {
+      const r = m.rot, ri = m.rot_ind, ru = rotRef.uf[emp.uf], rb = rotRef.brasil;
+      const anos = v => v >= 24 ? `${fmt.full1(v / 12)} anos` : `${fmt.full(v)} meses`;
+      if (r.vinculos >= 30 && r.rotatividade != null) {
+        const refs = [ri && ri.rotatividade != null ? `${pctL(ri.rotatividade, 0)} na indústria da cidade` : null,
+          ru && ru.rotatividade != null ? `${pctL(ru.rotatividade, 0)} no segmento em ${sigla}` : null,
+          rb && rb.rotatividade != null ? `${pctL(rb.rotatividade, 0)} no Brasil` : null].filter(Boolean);
+        cards.push(card('Rotatividade e retenção',
+          `${pctL(r.rotatividade, 0)} <small>de rotatividade ao ano</small><br>${pctL(r.retencao, 0)} <small>com 1 ano ou mais na empresa</small>`,
+          (refs.length ? `Rotatividade: ${refs.join(', ')}.` : '')
+            + (r.tempo_medio != null ? `<br>Tempo médio no emprego: ${anos(r.tempo_medio)}${rb && rb.tempo_medio != null ? ` (Brasil: ${anos(rb.tempo_medio)})` : ''}.` : ''),
+          `RAIS/MTE ${rotRef.ano}. Rotatividade = menor entre admissões e desligamentos ÷ emprego médio do ano`));
+      } else {
+        cards.push(card('Rotatividade e retenção', '', `Com ${fmt.full(r.vinculos)} empregos do segmento na cidade, a taxa fica instável demais para ser mostrada.`, `RAIS/MTE ${rotRef.ano}`));
+      }
+    }
     const cx = mun.comex;
     const cxm = cx && cx.itens.length ? cx.itens.find(x => x.id === m.id) : null;
     if (segCfg.codigo === '2212') {
@@ -1427,12 +1446,14 @@
         cxm && (cxm.exp > 0 || cxm.imp > 0) ? `${fmt.usd(cxm.exp || 0)} <small>exportados</small><br>${fmt.usd(cxm.imp || 0)} <small>importados</small>` : '',
         cxm && (cxm.exp > 0 || cxm.imp > 0)
           ? (cxm.pos_exp ? `${cxm.pos_exp}º município exportador do setor no país` : 'Sem exportação registrada')
+            + (cxm.destinos && cxm.destinos.length ? `<br>Principais destinos: ${cxm.destinos.map(d => `${d.pais} (${pctL(d.pct, 0)})`).join(', ')}` : '')
+            + (cxm.origens && cxm.origens.length ? `<br>Importa principalmente de: ${cxm.origens.map(d => `${d.pais} (${pctL(d.pct, 0)})`).join(', ')}` : '')
             + (expUsd && cxm.exp > 0 ? `<br><strong>Sua exportação equivale a ${pctL(expUsd / cxm.exp * 100, 1)} do que a cidade exporta</strong>` : '')
           : `Sem exportação nem importação do setor registrada em ${m.nome} em ${cx.ano}.`,
         `Comexstat ${cx.ano}, US$ FOB, pelo domicílio fiscal da empresa`));
     }
     box2.innerHTML = `<h3 class="emp-bloco-titulo">O setor em ${m.nome} (${sigla})</h3>`
-      + `<p class="emp-mun-intro">Retrato do segmento na cidade, com dados de emprego formal e de comércio exterior. Por serem de outras fontes, estes números não entram na comparação acima.</p>`
+      + `<p class="emp-mun-intro">Retrato do segmento na cidade: emprego formal, salários, rotatividade da mão de obra e comércio exterior. Por serem de outras fontes, estes números não entram na comparação acima.</p>`
       + `<div class="emp-mun-grid">${cards.join('')}</div>`
       + `<p class="emp-nota">Fonte: RAIS/MTE e Comexstat. Elaboração: DECAP/FIESP.</p>`;
   }
