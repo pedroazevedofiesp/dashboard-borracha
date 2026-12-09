@@ -1293,7 +1293,7 @@
     if (!box) return;
     const sd = state.data.sectors[emp.seg];
     const mun = sd.municipios, ce = sd.cempre;
-    if (!mun || !ce) { box.innerHTML = '<div class="empty-note">Sem dados para este segmento.</div>'; $('#cen-empresa-res').innerHTML = ''; return; }
+    if (!mun || !ce) { box.innerHTML = '<div class="empty-note">Sem dados para este segmento.</div>'; $('#cen-empresa-res').innerHTML = ''; if ($('#emp-municipio')) $('#emp-municipio').innerHTML = ''; return; }
     const ufsCod = [...new Set(mun.itens.map(x => x.uf))].sort((a, b) => (NOME_UF[SIGLA_POR_COD[a]] || a).localeCompare(NOME_UF[SIGLA_POR_COD[b]] || b));
     if (!emp.uf || !ufsCod.includes(emp.uf)) { emp.uf = ufsCod.includes('35') ? '35' : ufsCod[0]; emp.mun = ''; refazForm = true; }
     const muns = mun.itens.filter(x => x.uf === emp.uf).sort((a, b) => a.nome.localeCompare(b.nome));
@@ -1313,88 +1313,128 @@
     }
     const m = muns.find(x => x.id === emp.mun);
     const sigla = SIGLA_POR_COD[emp.uf];
-    const ceUf = ce.uf_ultimo_ano.find(x => x.uf === emp.uf), ceInd = ce.ind_transformacao_uf_ultimo_ano.find(x => x.uf === emp.uf);
-    const ceBr = ce.brasil[ce.brasil.length - 1];
-    const ind = shared().financeiro.indicadores;
-    const pia = ind && ind.serie ? ind.serie.filter(r => r.recorte === emp.seg).sort((a, b) => b.ano - a.ano)[0] : null;
-    const piaInd = ind && ind.serie ? ind.serie.filter(r => r.recorte === 'ind_transformacao').sort((a, b) => b.ano - a.ano)[0] : null;
     const func = +emp.func || null, sal = +emp.sal || null, fat = +emp.fat || null;
+    const custos = +emp.custos || null, inv = +emp.inv || null, expUsd = +emp.exp || null;
+
+    // Correção monetária: os valores do setor (anos anteriores) são levados a
+    // preços do último mês com IPCA, já que a empresa informa números de hoje.
+    const macro = (shared().macro || []).filter(r => r.ipca != null);
+    const ipcaUlt = macro.length ? macro[macro.length - 1] : null;
+    const ipcaAno = ano => { const v = macro.filter(r => r.ano === ano).map(r => r.ipca); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+    const ipcaMes = (ano, mes) => { const r = macro.find(x => x.ano === ano && x.mes === mes); return r ? r.ipca : null; };
+    const corrAno = ano => { const b = ipcaAno(ano); return ipcaUlt && b ? ipcaUlt.ipca / b : 1; };
+    const corrDez = ano => { const b = ipcaMes(ano, 12); return ipcaUlt && b ? ipcaUlt.ipca / b : 1; };
+    const refPreco = ipcaUlt ? `${MESES[ipcaUlt.mes - 1]}/${ipcaUlt.ano}` : '';
+
+    // ---- Bloco 1: sua empresa x média do setor (só IBGE: CEMPRE e PIA-Empresa)
+    const ceUf = ce.uf_ultimo_ano.find(x => x.uf === emp.uf);
+    const ceBr = ce.brasil[ce.brasil.length - 1];
+    const ceIndBr = (ce.ind_transformacao_brasil || []).slice(-1)[0] || null;
+    const ind = shared().financeiro.indicadores;
+    const ultPia = rec => ind && ind.serie ? ind.serie.filter(r => r.recorte === rec).sort((a, b) => b.ano - a.ano)[0] || null : null;
+    const pia = ultPia(emp.seg), piaInd = ultPia('ind_transformacao');
     const tam = (v, e) => v && e ? v / e : null;
-    const salCe = r => r && r.salario_medio_mensal ? r.salario_medio_mensal : null;
-    const fatPo = r => r && r.receita_liquida && r.pessoal_ocupado ? r.receita_liquida * 1000 / r.pessoal_ocupado : null;
+    const salCe = r => r && r.salario_medio_mensal ? r.salario_medio_mensal * corrAno(r.ano) : null;
+    const fatPo = r => r && r.receita_liquida && r.pessoal_ocupado ? r.receita_liquida * 1000 / r.pessoal_ocupado * corrAno(r.ano) : null;
+    const marg = r => r && r.receita_liquida && r.custos_despesas_total != null ? (r.receita_liquida - r.custos_despesas_total) / r.receita_liquida * 100 : null;
+    const folha = r => r && r.receita_liquida && r.salarios_total ? r.salarios_total / r.receita_liquida * 100 : null;
+    const invR = r => r && r.receita_liquida && r.aquisicoes != null ? (r.aquisicoes + (r.melhorias || 0)) / r.receita_liquida * 100 : null;
+    const anoCe = ceBr ? ceBr.ano : '', anoPia = pia ? pia.ano : '';
+    // ref: [setor no estado, setor no Brasil, indústria de transformação no Brasil]
     const linhas = [
-      { nome: 'Empregados por empresa', sua: func, fmtv: v => fmt.full1(v),
-        ref: [m ? tam(m.vinc, m.estab) : null, m ? tam(m.ind_vinc, m.ind_estab) : null, ceUf ? tam(ceUf.pessoal_ocupado, ceUf.empresas) : null, ceInd ? tam(ceInd.pessoal_ocupado, ceInd.empresas) : null, tam(ceBr.pessoal_ocupado, ceBr.empresas)] },
-      { nome: 'Salário médio mensal', sua: sal, fmtv: v => 'R$ ' + numL(v),
-        ref: [m ? m.remun : null, m ? m.ind_remun : null, salCe(ceUf), salCe(ceInd), salCe(ceBr)] },
-      { nome: 'Faturamento por empregado (ao ano)', sua: fat && func ? fat / func : null, fmtv: v => fmt.brl(v),
-        ref: [null, null, null, null, fatPo(pia)], extra: fatPo(piaInd) },
-      (() => {
-        // Exportação / faturamento: empresa (US$ convertido pelo dólar médio do último ano fechado) x coeficiente de exportação do segmento
-        const dl = (shared().macro || []).filter(r => r.dolar && r.ano === anoAtual - 1).map(r => r.dolar);
-        const dolar = dl.length ? dl.reduce((a, b) => a + b, 0) / dl.length : null;
-        const expE = +emp.exp || null;
-        const coefSeg = ((sd.mercado || {}).yearly || []).slice(-1)[0];
-        return { nome: 'Exportação / faturamento', pp: true, sua: expE && fat && dolar ? expE * dolar / fat * 100 : null, fmtv: v => pctL(v),
-          ref: [null, null, null, null, coefSeg ? coefSeg.coef_exportacao : null] };
-      })(),
+      { id: 'porte', nome: 'Empregados por empresa', fonte: `CEMPRE ${anoCe}`, sua: func, fmtv: v => fmt.full1(v),
+        ref: [ceUf ? tam(ceUf.pessoal_ocupado, ceUf.empresas) : null, tam(ceBr.pessoal_ocupado, ceBr.empresas), ceIndBr ? tam(ceIndBr.pessoal_ocupado, ceIndBr.empresas) : null] },
+      { id: 'sal', nome: 'Salário médio mensal', fonte: `CEMPRE ${anoCe}`, sua: sal, fmtv: v => 'R$ ' + numL(v), corrigido: true,
+        ref: [salCe(ceUf), salCe(ceBr), salCe(ceIndBr)] },
+      { id: 'fat', nome: 'Faturamento por empregado (ao ano)', fonte: `PIA ${anoPia}`, sua: fat && func ? fat / func : null, fmtv: v => fmt.brl(v), corrigido: true,
+        ref: [null, fatPo(pia), fatPo(piaInd)] },
+      { id: 'marg', nome: 'Margem operacional', fonte: `PIA ${anoPia}`, pp: true, sua: fat && custos != null ? (fat - custos) / fat * 100 : null, fmtv: v => pctL(v), ref: [null, marg(pia), null] }, // indústria: os totais da PIA dão margem negativa, sem leitura útil
+      { id: 'folha', nome: 'Salários / faturamento', fonte: `PIA ${anoPia}`, pp: true, menorMelhor: true, sua: fat && sal && func ? sal * 13 * func / fat * 100 : null, fmtv: v => pctL(v), ref: [null, folha(pia), folha(piaInd)] },
+      { id: 'inv', nome: 'Investimento / faturamento', fonte: `PIA ${anoPia}`, pp: true, sua: fat && inv != null ? inv / fat * 100 : null, fmtv: v => pctL(v), ref: [null, invR(pia), invR(piaInd)] },
     ];
-    // Indicadores de gestão contra a média do segmento no Brasil (PIA-Empresa, último ano)
-    const custos = +emp.custos || null, inv = +emp.inv || null;
-    const rlv = pia && pia.receita_liquida ? pia.receita_liquida : null;
-    const margSeg = rlv && pia.custos_despesas_total != null ? (pia.receita_liquida - pia.custos_despesas_total) / rlv * 100 : null;
-    const folhaSeg = rlv && pia.salarios_total ? pia.salarios_total / rlv * 100 : null;
-    const invSeg = rlv && pia.aquisicoes != null ? (pia.aquisicoes + (pia.melhorias || 0)) / rlv * 100 : null;
-    linhas.push(
-      { nome: 'Margem operacional', pp: true, sua: fat && custos != null ? (fat - custos) / fat * 100 : null, fmtv: v => pctL(v), ref: [null, null, null, null, margSeg] },
-      { nome: 'Salários / faturamento', pp: true, sua: fat && sal && func ? sal * 13 * func / fat * 100 : null, fmtv: v => pctL(v), ref: [null, null, null, null, folhaSeg], menorMelhor: true },
-      { nome: 'Investimento / faturamento', pp: true, sua: fat && inv != null ? inv / fat * 100 : null, fmtv: v => pctL(v), ref: [null, null, null, null, invSeg] },
-    );
-    const cols = [m ? `Setor em ${m.nome}` : 'Setor no município', m ? `Indústria em ${m.nome}` : 'Indústria no município', `Setor em ${sigla}`, `Indústria em ${sigla}`, 'Setor no Brasil'];
+    const cols = [`Setor em ${sigla}`, 'Setor no Brasil', 'Indústria de transformação'];
     const cmp = (v, r, pp, menorMelhor) => v != null && r ? `<span class="emp-cmp ${(v >= r) !== !!menorMelhor ? 'acima' : 'abaixo'}">${pp ? (v - r > 0 ? '+' : '') + (v - r).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' p.p.' : pctL((v / r - 1) * 100, 0, true)}</span>` : '';
-    const corpo = linhas.map(l => `<tr><td>${l.nome}</td><td class="emp-sua">${l.sua != null ? l.fmtv(l.sua) : '<span class="emp-vazio">informe</span>'}</td>`
+    const corpo = linhas.map(l => `<tr><td>${l.nome}<span class="emp-fonte">${l.fonte}${l.corrigido ? ' · a preços de ' + refPreco : ''}</span></td><td class="emp-sua">${l.sua != null ? l.fmtv(l.sua) : '<span class="emp-vazio">informe</span>'}</td>`
       + l.ref.map(r => `<td style="text-align:right">${r != null ? l.fmtv(r) + cmp(l.sua, r, l.pp, l.menorMelhor) : '-'}</td>`).join('') + '</tr>').join('');
-    // frases
-    const fr = [];
-    if (sal && m && m.remun) fr.push(`Sua empresa paga ${pctL(Math.abs((sal / m.remun - 1) * 100), 0)} ${sal >= m.remun ? 'acima' : 'abaixo'} da média do setor em ${m.nome}${m.ind_remun ? ` e ${pctL(Math.abs((sal / m.ind_remun - 1) * 100), 0)} ${sal >= m.ind_remun ? 'acima' : 'abaixo'} da média da indústria local` : ''}.`);
-    else if (sal && salCe(ceUf)) fr.push(`Sua empresa paga ${pctL(Math.abs((sal / salCe(ceUf) - 1) * 100), 0)} ${sal >= salCe(ceUf) ? 'acima' : 'abaixo'} da média do setor em ${NOME_UF[sigla]}.`);
-    if (func) {
-      const porte = func < 20 ? 'micro ou pequena (até 19 empregados)' : func < 100 ? 'pequena a média (20 a 99)' : func < 500 ? 'média (100 a 499)' : 'grande (500 ou mais)';
-      fr.push(`Pelo número de empregados, é uma empresa ${porte}; a média do setor no Brasil é de ${fmt.full1(tam(ceBr.pessoal_ocupado, ceBr.empresas))} pessoas por empresa.`);
-    }
-    if (fat && func && fatPo(pia)) fr.push(`O faturamento por empregado é ${pctL(Math.abs((fat / func / fatPo(pia) - 1) * 100), 0)} ${fat / func >= fatPo(pia) ? 'maior' : 'menor'} que a média do segmento no Brasil (${fmt.brl(fatPo(pia))} por pessoa ao ano${fatPo(piaInd) ? `; indústria de transformação: ${fmt.brl(fatPo(piaInd))}` : ''}).`);
-    // Exportação: intensidade (exportação / faturamento) e peso no município
-    const expUsd = +emp.exp || null;
-    if (expUsd) {
-      const dolares = (shared().macro || []).filter(r => r.dolar && r.ano === anoAtual - 1).map(r => r.dolar);
-      const dolar = dolares.length ? dolares.reduce((a, b) => a + b, 0) / dolares.length : null;
-      const coef = ((sd.mercado || {}).yearly || []).slice(-1)[0];
-      if (fat && dolar) {
-        const intens = expUsd * dolar / fat * 100;
-        fr.push(`Sua empresa exporta cerca de ${pctL(intens, 0)} do faturamento${coef && coef.coef_exportacao != null ? `; no segmento, ${pctL(coef.coef_exportacao, 0)} da produção nacional vai para o exterior (${coef.ano})` : ''}.`);
-      }
-      const cxm = m && mun.comex && mun.comex.itens.length ? mun.comex.itens.find(x => x.id === m.id) : null;
-      if (cxm && cxm.exp > 0) fr.push(`Isso equivale a ${pctL(expUsd / cxm.exp * 100, 1)} das exportações do setor em ${m.nome} (${fmt.usd(cxm.exp)} em ${mun.comex.ano}${cxm.pos_exp ? `, ${cxm.pos_exp}º município exportador do país` : ''}).`);
-      else if (m && mun.comex && mun.comex.itens.length) fr.push(`${m.nome} não teve exportação do setor registrada em ${mun.comex.ano}.`);
-    }
-    // Pontos de atenção: onde a empresa está abaixo (ou acima, quando isso pesa) da média do segmento
+
+    // Pontos de atenção: contra a média do segmento no Brasil (salário: no
+    // estado, quando o CEMPRE tem o dado), sempre da mesma fonte da linha.
     const pontos = [];
-    const salRef = m && m.remun ? m.remun : salCe(ceUf);
-    const fatRef = fatPo(pia);
-    if (fat && func && fatRef) { const d = (fat / func / fatRef - 1) * 100; if (Math.abs(d) >= 5) pontos.push([d < 0, `Faturamento por empregado ${pctL(Math.abs(d), 0)} ${d < 0 ? 'abaixo' : 'acima'} da média do segmento: indicador de produtividade.`]); }
-    if (sal && salRef) { const d = (sal / salRef - 1) * 100; if (Math.abs(d) >= 5) pontos.push([d < 0, `Salário médio ${pctL(Math.abs(d), 0)} ${d < 0 ? 'abaixo' : 'acima'} da média do setor ${m && m.remun ? 'no município' : 'no estado'}${d < 0 ? ': pode pesar na retenção de mão de obra' : ''}.`]); }
-    linhas.filter(l => l.pp && l.sua != null && l.ref[4] != null).forEach(l => {
-      const d = l.sua - l.ref[4];
-      if (Math.abs(d) < 1) return;
-      const ruim = l.menorMelhor ? d > 0 : d < 0;
-      pontos.push([ruim, `${l.nome}: ${pctL(l.sua, 1)}, ${Math.abs(d).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} p.p. ${d > 0 ? 'acima' : 'abaixo'} da média do segmento (${pctL(l.ref[4], 1)}).`]);
+    linhas.forEach(l => {
+      if (l.id === 'porte' || l.sua == null) return;
+      const usaUf = l.id === 'sal' && l.ref[0] != null;
+      const r = usaUf ? l.ref[0] : l.ref[1];
+      if (r == null) return;
+      const onde = usaUf ? `em ${sigla}` : 'no Brasil';
+      if (l.pp) {
+        const d = l.sua - r;
+        if (Math.abs(d) < 1) return;
+        pontos.push([l.menorMelhor ? d > 0 : d < 0, `${l.nome}: ${pctL(l.sua, 1)}, ${Math.abs(d).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} p.p. ${d > 0 ? 'acima' : 'abaixo'} da média do segmento ${onde} (${pctL(r, 1)}).`]);
+      } else {
+        const d = (l.sua / r - 1) * 100;
+        if (Math.abs(d) < 5) return;
+        const extra = l.id === 'fat' ? ': indicador de produtividade' : (d < 0 ? ': pode pesar na retenção de mão de obra' : '');
+        pontos.push([d < 0, `${l.nome} ${pctL(Math.abs(d), 0)} ${d < 0 ? 'abaixo' : 'acima'} da média do segmento ${onde}${extra}.`]);
+      }
     });
     pontos.sort((a, b) => (b[0] ? 1 : 0) - (a[0] ? 1 : 0));
-    const pontosHtml = pontos.length ? `<div class="emp-pontos"><div class="emp-pontos-cab">Pontos de atenção (comparação com a média do segmento)</div><ul>${pontos.map(([ruim, t]) => `<li class="${ruim ? 'ruim' : 'bom'}">${t}</li>`).join('')}</ul><p class="emp-nota">Comparação objetiva com médias do setor; cada empresa tem particularidades (mix de produtos, porte, mercado) que essas médias não captam.</p></div>` : '';
-    $('#cen-empresa-res').innerHTML = pontosHtml + `
-      ${fr.length ? `<ul class="cen-texto">${fr.map(f => `<li>${f}</li>`).join('')}</ul>` : '<p class="emp-dica">Preencha os campos ao lado para ver a comparação.</p>'}
-      <div class="data-table-wrap"><table class="data-table tabela-emp"><thead><tr><th>Indicador</th><th>Sua empresa</th>${cols.map(c => `<th style="text-align:right">${c}</th>`).join('')}</tr></thead><tbody>${corpo}</tbody></table></div>
-      <p class="emp-nota">Município: RAIS ${mun.ano_remun || mun.ano} (salário = remuneração média de dezembro dos vínculos ativos). Estado e Brasil: CEMPRE ${ceBr.ano} (salário médio mensal com 13 salários por ano). Faturamento por empregado: PIA-Empresa ${pia ? pia.ano : ''}, segmento no Brasil. Percentuais = diferença da sua empresa em relação a cada média.</p>`;
+    const fr = [];
+    if (func) {
+      const porte = func < 20 ? 'micro ou pequena (até 19 empregados)' : func < 100 ? 'pequena a média (20 a 99)' : func < 500 ? 'média (100 a 499)' : 'grande (500 ou mais)';
+      fr.push(`Pelo número de empregados, é uma empresa ${porte}; a média do segmento no Brasil é de ${fmt.full1(tam(ceBr.pessoal_ocupado, ceBr.empresas))} pessoas por empresa.`);
+    }
+    const pontosHtml = pontos.length ? `<div class="emp-pontos"><div class="emp-pontos-cab">Pontos de atenção</div><ul>${pontos.map(([ruim, t]) => `<li class="${ruim ? 'ruim' : 'bom'}">${t}</li>`).join('')}</ul></div>` : '';
+    $('#cen-empresa-res').innerHTML = `<h3 class="emp-bloco-titulo">Sua empresa x média do setor</h3>`
+      + pontosHtml
+      + (fr.length ? `<ul class="cen-texto">${fr.map(f => `<li>${f}</li>`).join('')}</ul>` : (pontos.length ? '' : '<p class="emp-dica">Preencha os campos ao lado para ver a comparação.</p>'))
+      + `<div class="data-table-wrap"><table class="data-table tabela-emp"><thead><tr><th>Indicador</th><th>Sua empresa</th>${cols.map(c => `<th style="text-align:right">${c}</th>`).join('')}</tr></thead><tbody>${corpo}</tbody></table></div>
+      <p class="emp-nota">Fonte: CEMPRE/IBGE e PIA/IBGE. Elaboração: DECAP/FIESP. Valores em reais do setor corrigidos pelo IPCA até ${refPreco}, para comparar com os números atuais da sua empresa; percentuais não precisam de correção. Cada empresa tem particularidades (mix de produtos, porte, mercado) que essas médias não captam.</p>`;
+
+    // ---- Bloco 2: o setor no município (RAIS e Comexstat), fora da comparação
+    const box2 = $('#emp-municipio');
+    if (!box2) return;
+    if (!m) {
+      box2.innerHTML = `<h3 class="emp-bloco-titulo">O setor no seu município</h3><p class="emp-dica">Escolha o município ao lado para ver empregos, salários e comércio exterior do setor na sua cidade.</p>`;
+      return;
+    }
+    const segCfg = cnaeCfg(emp.seg) || {};
+    const doUf = muns.filter(x => x.vinc > 0).sort((a, b) => b.vinc - a.vinc);
+    const posUf = doUf.findIndex(x => x.id === m.id) + 1;
+    const anoR = mun.ano, anoRem = mun.ano_remun || mun.ano;
+    const remunC = m.remun ? m.remun * corrDez(anoRem) : null;
+    const indRemunC = m.ind_remun ? m.ind_remun * corrDez(anoRem) : null;
+    const card = (rot, val, sub, fonte) => `<div class="emp-mun-card"><div class="emp-mun-rot">${rot}</div>${val ? `<div class="emp-mun-val">${val}</div>` : ''}${sub ? `<div class="emp-mun-sub">${sub}</div>` : ''}<div class="emp-mun-fonte">${fonte}</div></div>`;
+    const cards = [];
+    cards.push(card('Estabelecimentos e empregos',
+      `${fmt.full(m.estab || 0)} <small>estabelecimentos</small><br>${fmt.full(m.vinc || 0)} <small>empregos formais</small>`,
+      (m.estab ? `${fmt.full1(m.vinc / m.estab)} empregados por estabelecimento` : 'Sem estabelecimento do segmento registrado')
+        + (posUf ? `<br>${posUf}º município de ${sigla} em empregos do segmento` : ''),
+      `RAIS/MTE ${anoR}`));
+    if (remunC) {
+      const dSal = sal ? (sal / remunC - 1) * 100 : null;
+      cards.push(card('Salário médio na cidade',
+        `R$ ${numL(remunC)} <small>no segmento</small>`,
+        (indRemunC ? `R$ ${numL(indRemunC)} na indústria de transformação da cidade` : '')
+          + (dSal != null ? `<br><strong class="${dSal >= 0 ? 'emp-txt-bom' : 'emp-txt-ruim'}">Sua empresa paga ${pctL(Math.abs(dSal), 0)} ${dSal >= 0 ? 'acima' : 'abaixo'} da média do segmento na cidade</strong>` : ''),
+        `RAIS/MTE ${anoRem}, remuneração de dezembro, a preços de ${refPreco}`));
+    }
+    const cx = mun.comex;
+    const cxm = cx && cx.itens.length ? cx.itens.find(x => x.id === m.id) : null;
+    if (segCfg.codigo === '2212') {
+      cards.push(card('Comércio exterior', '', 'O comércio exterior por município não separa a reforma de pneus dos demais produtos de borracha.', 'Comexstat'));
+    } else if (cx) {
+      cards.push(card('Comércio exterior do setor na cidade',
+        cxm && (cxm.exp > 0 || cxm.imp > 0) ? `${fmt.usd(cxm.exp || 0)} <small>exportados</small><br>${fmt.usd(cxm.imp || 0)} <small>importados</small>` : '',
+        cxm && (cxm.exp > 0 || cxm.imp > 0)
+          ? (cxm.pos_exp ? `${cxm.pos_exp}º município exportador do setor no país` : 'Sem exportação registrada')
+            + (expUsd && cxm.exp > 0 ? `<br><strong>Sua exportação equivale a ${pctL(expUsd / cxm.exp * 100, 1)} do que a cidade exporta</strong>` : '')
+          : `Sem exportação nem importação do setor registrada em ${m.nome} em ${cx.ano}.`,
+        `Comexstat ${cx.ano}, US$ FOB, pelo domicílio fiscal da empresa`));
+    }
+    box2.innerHTML = `<h3 class="emp-bloco-titulo">O setor em ${m.nome} (${sigla})</h3>`
+      + `<p class="emp-mun-intro">Retrato do segmento na cidade, com dados de emprego formal e de comércio exterior. Por serem de outras fontes, estes números não entram na comparação acima.</p>`
+      + `<div class="emp-mun-grid">${cards.join('')}</div>`
+      + `<p class="emp-nota">Fonte: RAIS/MTE e Comexstat. Elaboração: DECAP/FIESP.</p>`;
   }
 
 
