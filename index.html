@@ -25,6 +25,7 @@
   <nav class="sidebar-nav sidebar-nav-foot" id="foot-tabs-top" role="tablist" aria-label="Outras seções">
     <button type="button" data-view="diagnostico" role="tab" aria-selected="false">Diagnóstico Setorial</button>
     <button type="button" data-view="simulador" role="tab" aria-selected="false">Simulador de cenários <span class="badge-provisorio">em construção</span></button>
+    <button type="button" data-view="empresa" role="tab" aria-selected="false">Compare sua empresa</button>
     <button type="button" data-view="cadeia" role="tab" aria-selected="false">Cadeia Produtiva</button>
     <button type="button" data-view="energia-industrial" role="tab" aria-selected="false">Energia Industrial</button>
   </nav>
@@ -938,7 +939,6 @@
     <button type="button" data-cen="china" class="active">1. A concorrência chinesa</button>
     <button type="button" data-cen="cambio">2. Câmbio</button>
     <button type="button" data-cen="demanda">3. Demanda dos clientes</button>
-    <button type="button" data-cen="empresa">Compare sua empresa</button>
   </nav>
 
   <section class="cen-painel" data-cen="china">
@@ -969,15 +969,27 @@
     </div>
   </section>
 
-  <section class="cen-painel" data-cen="empresa" hidden>
-    <div class="cen-grid">
-      <div class="emp-form" id="cen-empresa-form"></div>
-      <div class="cen-resultado" id="cen-empresa-res"></div>
-    </div>
-  </section>
-
   <p class="cad-nota" id="cen-nota">Cenários ilustrativos e não exaustivos. Partem do último ano com dado de produção e aplicam taxas constantes até 2030, sem modelar preços, câmbio ou política comercial além do que cada pergunta descreve. Empregos estimados com a relação entre produção e emprego do próprio segmento (PIA-Empresa) e, na cadeia, com o multiplicador de produção da Matriz Insumo-Produto. Fonte: PIA/IBGE, Comexstat, Contas Nacionais/IBGE e BCB. Elaboração: DECAP/FIESP.</p>
 </div><!-- /#simulador-view -->
+
+<!-- ============ COMPARE SUA EMPRESA ============ -->
+<div id="empresa-view" hidden>
+  <header class="cad-cabeca">
+    <div class="cad-chapeu">Ferramenta · comparação</div>
+    <h2 class="cad-titulo">Compare sua empresa com o setor</h2>
+    <p class="cad-linha-fina">Informe o estado, o município e alguns números da sua empresa. O painel compara com a média do segmento e da indústria de transformação no município, no estado e no Brasil. Nada do que você digita é gravado ou enviado: a conta é feita no seu navegador.</p>
+  </header>
+
+  <div class="cen-topo">
+    <nav class="seg-botoes" id="emp-seg" role="tablist" aria-label="Segmento"></nav>
+  </div>
+
+  <div class="cen-grid">
+    <div class="emp-form" id="cen-empresa-form"></div>
+    <div class="cen-resultado" id="cen-empresa-res"></div>
+  </div>
+
+</div><!-- /#empresa-view -->
 
 <!-- ============ CADEIA PRODUTIVA ============ -->
 <div id="cadeia-view" hidden>
