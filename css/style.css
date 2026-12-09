@@ -235,6 +235,7 @@ a:hover { color: var(--accent); }
   padding: 6px 14px; text-decoration: none; white-space: nowrap;
 }
 .section-download:hover { border-color: var(--accent); color: var(--accent); }
+.ee-subcab { display: flex; align-items: center; gap: 12px; }
 .filter-note {
   font-size: 0.73rem;
   color: var(--text-muted);

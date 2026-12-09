@@ -474,6 +474,69 @@ def build_energia_download():
     _save(wb, 'Energia_Industrial.xlsx')
 
 
+# ---------------------------------------------------------------------------
+# Inovação (PINTEC Semestral; divisão do setor, igual para todos os segmentos)
+# ---------------------------------------------------------------------------
+def _r0(v):
+    return None if v is None else round(v)
+
+
+def build_inovacao_download():
+    arq = f'PINTEC_Semestral_{ROTULO_ARQUIVO}.csv'
+    if not (SRC_DIR / arq).exists():
+        return
+    df = _read(arq)
+    recortes = {'setor': 'Borracha e plástico (divisão 22)', 'transformacao': 'Indústria de transformação'}
+    nota = ('Fonte: PINTEC Semestral/IBGE. Elaboração: DECAP/FIESP. Empresas industriais com 100 ou mais pessoas '
+            'ocupadas. O IBGE publica só a divisão borracha e plástico inteira. Não comparável com a PINTEC trienal '
+            '(até 2017). Coef. de variação: precisão da estimativa do IBGE (quanto maior, menos precisa).')
+    wb = _new_workbook()
+
+    d = _data()
+    inov = d and d['shared'].get('inovacao')
+    if inov:
+        linhas = []
+        for r in inov['serie']:
+            for rec, nome in recortes.items():
+                x = r[rec]
+                linhas.append({
+                    'Ano': r['ano'], 'Recorte': nome,
+                    'Empresas': _r0(x['empresas']), 'Empresas inovadoras': _r0(x['inovadoras']),
+                    'Taxa de inovação (%)': x['taxa'],
+                    'Inovação de produto (%)': x['taxa_produto'],
+                    'Inovação de processo (%)': x['taxa_processo'],
+                    'Inovadoras com P&D interno (% das inovadoras)': x['ped_pct_inovadoras'],
+                    'Gasto em P&D interno (mil R$ correntes)': _r0(x['ped_valor_mil']),
+                    'Coef. de variação da taxa (%)': x['cv'],
+                })
+        _add_sheet(wb, 'Taxa de inovacao', pd.DataFrame(linhas),
+                   title='Inovação — empresas que inovaram em produto ou processo', note=nota)
+
+    def proporcoes(tema, sufixo, base_rx, rotulo_base):
+        s = df[df['tema'] == tema]
+        linhas = []
+        for (ano, rec), g in s.groupby(['ano', 'recorte']):
+            base = g.loc[g['coluna'].str.contains(base_rx, regex=True), 'valor']
+            base = base.iloc[0] if len(base) else None
+            for r in g[g['coluna'].str.endswith(sufixo)].itertuples(index=False):
+                linhas.append({'Ano': int(ano), 'Recorte': recortes.get(rec, rec),
+                               'Item': r.coluna.split(' > ')[-2].replace(' (serviço pago)', ''),
+                               'Empresas': round(r.valor),
+                               f'% {rotulo_base}': round(r.valor / base * 100, 1) if base else None,
+                               'Coef. de variação (%)': r.cv})
+        return pd.DataFrame(linhas).sort_values(['Ano', 'Item', 'Recorte']) if linhas else pd.DataFrame()
+
+    dig = proporcoes('digital', '> Utilizou', r'^Total$', 'das empresas')
+    if not dig.empty:
+        _add_sheet(wb, 'Tecnologias digitais', dig,
+                   title='Inovação — uso de tecnologias digitais avançadas', note=nota)
+    obs = proporcoes('obstaculos', '> Importante', r'^Que implementaram.*> Total$', 'das inovadoras')
+    if not obs.empty:
+        _add_sheet(wb, 'Obstaculos', obs,
+                   title='Inovação — obstáculos apontados como importantes pelas empresas inovadoras', note=nota)
+    _save(wb, 'Inovacao.xlsx')
+
+
 def build_all_downloads():
     print('Gerando planilhas de download (data/downloads/)...')
     build_producao_download()
@@ -488,6 +551,7 @@ def build_all_downloads():
     if decom:
         build_decom_download(decom)
     build_energia_download()
+    build_inovacao_download()
 
 
 if __name__ == '__main__':
