@@ -1422,7 +1422,7 @@
     // senão poucas contratações mudam muito a taxa.
     const rotRef = mun.rotatividade;
     if (rotRef && m.rot) {
-      const r = m.rot, ri = m.rot_ind, ru = rotRef.uf[emp.uf], rb = rotRef.brasil;
+      const r = m.rot, ri = m.rot_ind, ru = rotRef.uf.find(x => x.uf === emp.uf), rb = rotRef.brasil;
       const anos = v => v >= 24 ? `${fmt.full1(v / 12)} anos` : `${fmt.full(v)} meses`;
       if (r.vinculos >= 30 && r.rotatividade != null) {
         const refs = [ri && ri.rotatividade != null ? `${pctL(ri.rotatividade, 0)} na indústria da cidade` : null,

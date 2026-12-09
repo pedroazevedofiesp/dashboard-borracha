@@ -1439,7 +1439,7 @@ def _rotatividade_municipios(codes, itens):
     seg_uf = seg.groupby(seg.index.str[:2]).sum()
     return {
         'ano': ano,
-        'uf': {uf: ind_rot(v) for uf, v in seg_uf.iterrows()},
+        'uf': [{'uf': uf, **ind_rot(v)} for uf, v in seg_uf.iterrows() if '11' <= uf <= '53'],
         'brasil': ind_rot(seg.sum()),
     }
 
