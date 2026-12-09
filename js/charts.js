@@ -297,6 +297,7 @@
       if (endLabels) {
         const labelPositions = [];
         series.forEach(s => {
+          if (s.noEndLabel) return;  // ex.: histórico, quando só as projeções levam rótulo
           for (let i = s.values.length - 1; i >= 0; i--) {
             if (s.values[i] != null) {
               labelPositions.push({ y: yScale(s.values[i]), text: formatEndLabel(s.values[i]), color: s.color });

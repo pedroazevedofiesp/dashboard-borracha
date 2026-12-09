@@ -814,7 +814,13 @@ table.pdi-table td.mono { font-variant-numeric: tabular-nums; white-space: nowra
 
 /* Simulador de cenários */
 .cen-topo { display: flex; justify-content: flex-end; margin: 4px 0 0; }
-.cen-abas { position: static; }
+#cen-chart-decomp { max-width: 760px; }
+.cen-prontos { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 16px; }
+.cen-prontos-rot { font-size: .8rem; font-weight: 700; color: var(--text-secondary); margin-right: 4px; }
+.cen-pronto { border: 1px solid var(--border); background: var(--surface-card); color: var(--text-secondary); border-radius: 999px; padding: 6px 14px; font: inherit; font-size: .84rem; cursor: pointer; }
+.cen-pronto:hover { border-color: var(--accent); }
+.cen-pronto.active { border-color: var(--accent); background: var(--accent); color: #fff; font-weight: 600; }
+.cen-pronto-pers { font-size: .8rem; color: var(--accent); font-weight: 600; padding: 6px 4px; }
 .cen-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 24px; margin-bottom: 22px; }
 @media (max-width: 900px) { .cen-grid { grid-template-columns: minmax(0, 1fr); } }
 .cen-perguntas { display: flex; flex-direction: column; gap: 16px; }

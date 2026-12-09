@@ -477,6 +477,7 @@
     'ee-chart-porte': 'RAIS/MTE', 'ee-chart-export-uf': 'Comexstat',
     'ee-chart-produtividade': 'PIA/IBGE', 'ee-chart-producao-emprego': 'PIM-PF/IBGE e RAIS/MTE',
     'ee-chart-inovacao-taxa': 'PINTEC Semestral/IBGE', 'ee-chart-inovacao-digital': 'PINTEC Semestral/IBGE', 'ee-chart-inovacao-obstaculos': 'PINTEC Semestral/IBGE',
+    'cen-chart-producao': 'PIA/IBGE e Comexstat', 'cen-chart-importados': 'PIA/IBGE e Comexstat', 'cen-chart-decomp': 'PIA/IBGE, Comexstat, Contas Nacionais/IBGE e BCB',
     'chart-ei-consumo': 'EPE', 'rank-ei-composicao': 'EPE',
     'rank-ei-custo-estados': 'ANEEL', 'chart-ei-custo-tempo': 'ANEEL', 'table-ei-dados': 'EPE e ANEEL',
   };
@@ -1031,41 +1032,39 @@
   // históricos), sectors[x].mercado, shared.simulador_impacto e cadeia.
   // ---------------------------------------------------------------------
   const CEN_HORIZONTE = 2030;
-  const cen = { seg: null, aba: 'china', resp: { china: { imp: 'ritmo', prod: 'estagnada' }, cambio: { dolar: 'atual' }, demanda: { veic: 'estavel', fam: 'estavel' } } };
+  const CEN_REF = { imp: 'ritmo', dolar: 'atual', veic: 'estavel', fam: 'estavel' };
+  const cen = { seg: null, resp: { ...CEN_REF } };
 
-  const CEN_PERGUNTAS = {
-    china: [
-      { id: 'imp', texto: 'O que vai acontecer com as importações vindas da China até 2030?', opcoes: [
-        { id: 'ritmo', rotulo: 'Continuam no ritmo atual', expl: 'a importação da China segue crescendo no ritmo médio dos últimos anos' },
-        { id: 'desacelera', rotulo: 'Desaceleram', expl: 'a importação da China passa a crescer no mesmo ritmo das demais origens' },
-        { id: 'caem', rotulo: 'Caem (defesa comercial, frete mais caro)', expl: 'a importação da China cai 5% ao ano' },
-      ] },
-      { id: 'prod', texto: 'E a produção nacional?', opcoes: [
-        { id: 'estagnada', rotulo: 'Fica estagnada, como na última década', expl: 'a produção nacional segue o ritmo histórico, praticamente parada' },
-        { id: 'acompanha', rotulo: 'Cresce acompanhando o mercado', expl: 'a produção nacional cresce no mesmo ritmo histórico do consumo aparente' },
-        { id: 'ganha', rotulo: 'Ganha espaço, com investimento', expl: 'a produção nacional cresce 2 pontos percentuais ao ano acima do mercado' },
-      ] },
-    ],
-    cambio: [
-      { id: 'dolar', texto: 'Para onde vai o dólar?', opcoes: [
-        { id: 'baixo', rotulo: 'Cai para cerca de R$ 5,00', v: 5.0 },
-        { id: 'atual', rotulo: 'Fica perto de R$ 5,50, como hoje', v: 5.5 },
-        { id: 'alto', rotulo: 'Sobe para cerca de R$ 6,00', v: 6.0 },
-      ] },
-    ],
-    demanda: [
-      { id: 'veic', texto: 'Como fica a demanda de veículos e transporte (montadoras, autopeças, transportadoras) até 2030?', opcoes: [
-        { id: 'retracao', rotulo: 'Desacelera (2 p.p. ao ano abaixo do ritmo atual)', v: -2 },
-        { id: 'estavel', rotulo: 'Segue o ritmo atual', v: 0 },
-        { id: 'crescimento', rotulo: 'Acelera (2 p.p. ao ano acima do ritmo atual)', v: 2 },
-      ] },
-      { id: 'fam', texto: 'E o consumo das famílias (reposição de peças, artigos de borracha)?', opcoes: [
-        { id: 'retracao', rotulo: 'Desacelera (1 p.p. ao ano abaixo)', v: -1 },
-        { id: 'estavel', rotulo: 'Segue o ritmo atual', v: 0 },
-        { id: 'crescimento', rotulo: 'Acelera (1 p.p. ao ano acima)', v: 1 },
-      ] },
-    ],
-  };
+  // Cenários prontos: preenchem as quatro respostas de uma vez.
+  const CEN_PRONTOS = [
+    { id: 'pessimista', rotulo: 'Pessimista', desc: 'China no ritmo atual, dólar baixo e clientes desacelerando', resp: { imp: 'ritmo', dolar: 'baixo', veic: 'retracao', fam: 'retracao' } },
+    { id: 'referencia', rotulo: 'Tudo no ritmo atual', desc: 'as tendências dos últimos anos continuam', resp: CEN_REF },
+    { id: 'otimista', rotulo: 'Otimista', desc: 'importação chinesa em queda, dólar alto e clientes acelerando', resp: { imp: 'caem', dolar: 'alto', veic: 'crescimento', fam: 'crescimento' } },
+  ];
+
+  const CEN_PERGUNTAS = [
+    { id: 'imp', texto: `O que vai acontecer com as importações vindas da China até ${CEN_HORIZONTE}?`, opcoes: [
+      { id: 'ritmo', rotulo: 'Continuam no ritmo atual', expl: 'a importação da China segue crescendo no ritmo médio dos últimos anos' },
+      { id: 'desacelera', rotulo: 'Desaceleram', expl: 'a importação da China passa a crescer no mesmo ritmo das demais origens' },
+      { id: 'caem', rotulo: 'Caem (defesa comercial, frete mais caro)', expl: 'a importação da China cai 5% ao ano' },
+    ] },
+    { id: 'dolar', texto: `Onde estará o dólar até ${CEN_HORIZONTE}?`, opcoes: [
+      { id: 'baixo', rotulo: 'Cai para cerca de R$ 5,00', v: 5.0 },
+      { id: 'atual', rotulo: 'Fica perto de R$ 5,50, como hoje', v: 5.5 },
+      { id: 'alto', rotulo: 'Sobe para cerca de R$ 6,00', v: 6.0 },
+    ] },
+    { id: 'veic', texto: 'Como fica a demanda de veículos e transporte (montadoras, autopeças, transportadoras)?', opcoes: [
+      { id: 'retracao', rotulo: 'Desacelera (2 p.p. ao ano abaixo do ritmo atual)', v: -2 },
+      { id: 'estavel', rotulo: 'Segue o ritmo atual', v: 0 },
+      { id: 'crescimento', rotulo: 'Acelera (2 p.p. ao ano acima do ritmo atual)', v: 2 },
+    ] },
+    { id: 'fam', texto: 'E o consumo das famílias (reposição de peças, artigos de borracha)?', opcoes: [
+      { id: 'retracao', rotulo: 'Desacelera (1 p.p. ao ano abaixo)', v: -1 },
+      { id: 'estavel', rotulo: 'Segue o ritmo atual', v: 0 },
+      { id: 'crescimento', rotulo: 'Acelera (1 p.p. ao ano acima)', v: 1 },
+    ] },
+  ];
+  const cenOpcao = (q, id) => CEN_PERGUNTAS.find(x => x.id === q).opcoes.find(o => o.id === id);
 
   function cenBase() {
     const sd = state.data.sectors[cen.seg];
@@ -1091,174 +1090,216 @@
     return r.toLocaleString('pt-BR');
   }
   const taxaFmt = v => (v > 0 ? '+' : '') + v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '% ao ano';
+  const sinalE = n => (n >= 0 ? '+' : '−') + arredE(n);
+  const sinalBrl = v => (v >= 0 ? '+' : '−') + fmt.brl(Math.abs(v));
 
-  function cenPerguntasHtml(cenId) {
-    return CEN_PERGUNTAS[cenId].map(q => `<fieldset class="cen-q"><legend>${q.texto}</legend>` + q.opcoes.map(o =>
-      `<label class="cen-op${cen.resp[cenId][q.id] === o.id ? ' sel' : ''}"><input type="radio" name="cen-${cenId}-${q.id}" value="${o.id}" data-cen="${cenId}" data-q="${q.id}"${cen.resp[cenId][q.id] === o.id ? ' checked' : ''}>${o.rotulo}</label>`).join('') + '</fieldset>').join('');
+  // Pesos dos clientes nas vendas de artigos de borracha (Contas Nacionais).
+  function cenPesosClientes() {
+    const c = state.data.cadeia;
+    if (!c || !c.produto || !c.produto.destinos || !c.produto.destinos.length) return null;
+    const ano = Math.max(...c.produto.destinos.map(x => x.ano));
+    const ds = c.produto.destinos.filter(x => x.ano === ano);
+    const tot = ds.reduce((p, q) => p + q.valor, 0);
+    const veic = ds.filter(x => x.tipo === 'atividade' && ['2991', '2992', '4900', '4500'].includes(x.cod)).reduce((p, q) => p + q.valor, 0) / tot;
+    const fam = ds.filter(x => x.tipo === 'demanda_final' && x.cod === 'familias').reduce((p, q) => p + q.valor, 0) / tot;
+    return { ano, veic, fam };
   }
 
-  function cenResultado(titulo, frases, cards) {
-    return `<div class="cen-res-cab">${titulo}</div><div class="sec-cards cen-cards">${cards.filter(Boolean).join('')}</div><ul class="cen-texto">${frases.filter(Boolean).map(f => `<li>${f}</li>`).join('')}</ul>`;
-  }
-
-  // ---- Cenário 1: China x produção ----
-  function cenChina() {
-    const b = cenBase();
-    const el = $('#cen-china-resultado');
-    $('#cen-china-perguntas').innerHTML = cenPerguntasHtml('china');
-    if (!b) { el.innerHTML = '<div class="empty-note">Sem dados para este segmento.</div>'; return; }
-    const { g, n, s, sd } = b;
-    const temChina = g.importacao_china != null && g.importacao_china > 0;
-    const m = (sd.mercado || {}).yearly || [];
-    const gCA = m.length > 1 ? (Math.pow(m[m.length - 1].consumo_aparente_real / m[0].consumo_aparente_real, 1 / (m[m.length - 1].ano - m[0].ano)) - 1) * 100 : 0;
-    const r = cen.resp.china;
-    const gChina = !temChina ? 0 : r.imp === 'ritmo' ? (g.g_importacao_china || 0) : r.imp === 'desacelera' ? (g.g_importacao_resto || 0) : -5;
-    const gResto = temChina ? (g.g_importacao_resto || 0) : (g.g_importacao || 0);
-    const gProd = r.prod === 'estagnada' ? (g.g_producao || 0) : r.prod === 'acompanha' ? gCA : gCA + 2;
-    const gExp = g.g_exportacao || 0;
-    const f = x => Math.pow(1 + x / 100, n);
-    const p0 = g.producao, x0 = g.exportacao, mc0 = temChina ? g.importacao_china : 0, mr0 = temChina ? g.importacao_resto : g.importacao;
-    const p1 = p0 * f(gProd), x1 = x0 * f(gExp), mc1 = mc0 * f(gChina), mr1 = mr0 * f(gResto);
-    const ca0 = p0 + mc0 + mr0 - x0, ca1 = p1 + mc1 + mr1 - x1;
-    const pen0 = (mc0 + mr0) / ca0 * 100, pen1 = (mc1 + mr1) / ca1 * 100;
-    const ch0 = mc0 / ca0 * 100, ch1 = mc1 / ca1 * 100;
-    const emp = cenEmpregos(p1 - p0);
-    const dPen = pen1 - pen0;
-    const leitura = dPen > 5 ? 'o setor <strong>perde espaço no próprio mercado</strong>: o consumo cresce, mas a demanda adicional é atendida sobretudo por importados'
-      : dPen < -2 ? 'o setor <strong>recupera mercado</strong> frente aos importados'
-      : 'o setor <strong>mantém, grosso modo, sua posição</strong> no mercado brasileiro';
-    const q = CEN_PERGUNTAS.china;
-    const expl = id => q.find(x => x.id === id).opcoes.find(o => o.id === r[id]).expl;
-    el.innerHTML = cenResultado(`Em ${CEN_HORIZONTE}, nesse cenário:`, [
-      `Os importados passariam de ${pctL(pen0)} para <strong>${pctL(pen1)}</strong> do mercado brasileiro${temChina ? `, e a China, de ${pctL(ch0)} para <strong>${pctL(ch1)}</strong>` : ''}: ${leitura}.`,
-      `A produção nacional ficaria ${fmt.brl(Math.abs(p1 - p0))} ${p1 >= p0 ? 'maior' : 'menor'} que em ${s.ano_base} (${pctL((p1 / p0 - 1) * 100, 0, true)})${emp ? `, o equivalente a cerca de <strong>${arredE(emp.dir)} empregos diretos</strong>${emp.ind != null ? ` e ${arredE(emp.ind)} na cadeia de fornecedores` : ''} ${p1 >= p0 ? 'a mais' : 'a menos'}` : ''}.`,
-      `Por quê: ${expl('imp')} (${taxaFmt(gChina)}) e ${expl('prod')} (${taxaFmt(gProd)}); a exportação e as demais importações seguem o ritmo histórico.`,
-      !temChina ? 'Neste segmento quase não há importação da China; o cenário pesa pouco aqui.' : null,
-    ], [
-      cardL({ rotulo: `Importados no mercado · ${CEN_HORIZONTE}`, valor: pctL(pen1), serie: [], sub: `${pctL(pen0)} em ${s.ano_base}` }),
-      temChina ? cardL({ rotulo: `China no mercado · ${CEN_HORIZONTE}`, valor: pctL(ch1), serie: [], sub: `${pctL(ch0)} em ${s.ano_base}` }) : null,
-      cardL({ rotulo: `Produção nacional · ${CEN_HORIZONTE}`, valor: fmt.brl(p1), serie: [], delta: (p1 / p0 - 1) * 100, sub: `vs ${s.ano_base} · R$ de ${anoBasePrecos()}` }),
-      emp ? cardL({ rotulo: 'Empregos diretos', valor: (p1 >= p0 ? '+' : '−') + arredE(emp.dir), serie: [], sub: 'variação estimada no segmento' }) : null,
-    ]);
-  }
-
-  // ---- Cenário 2: câmbio (qualitativo, com evidência histórica) ----
-  function cenCambio() {
-    $('#cen-cambio-perguntas').innerHTML = cenPerguntasHtml('cambio');
+  // Sensibilidade do comércio do segmento ao dólar, observada no histórico:
+  // inclinação de Δln(valor em US$) contra Δln(dólar médio), ano a ano. Só é
+  // usada quando a relação é clara (correlação de pelo menos 0,4 no sentido esperado).
+  function cenSensCambio() {
     const sd = state.data.sectors[cen.seg];
     const dol = {};
     shared().macro.forEach(x => { if (x.dolar != null) (dol[x.ano] = dol[x.ano] || []).push(x.dolar); });
     const dMed = a => dol[a] && dol[a].length >= 12 ? dol[a].reduce((p, q) => p + q, 0) / dol[a].length : null;
-    const anos = (sd.comex.yearly || []).filter(x => x.ano < anoAtual && x.ano >= 2007 && dMed(x.ano));
-    const cad = (state.data.cadeia.atividades || []).find(a => a.cod === state.data.cadeia.config.atividade);
-    const pctImp = cad && cad.pct_insumos_importados ? cad.pct_insumos_importados * 100 : null;
-    const ult = anos[anos.length - 1];
-    const r = cen.resp.cambio.dolar;
-    // Sensibilidade da importação ao dólar observada no histórico do segmento:
-    // inclinação de Δln(importação US$) contra Δln(dólar médio), ano a ano.
-    const pares = [];
-    for (let i = 1; i < anos.length; i++) {
-      const a0 = anos[i - 1], a1 = anos[i];
-      if (a1.ano - a0.ano === 1 && a0.importacao_usd > 0 && a1.importacao_usd > 0)
-        pares.push([Math.log(dMed(a1.ano) / dMed(a0.ano)), Math.log(a1.importacao_usd / a0.importacao_usd)]);
-    }
-    let elast = null;
-    if (pares.length >= 15) {
+    const anos = ((sd && sd.comex && sd.comex.yearly) || []).filter(x => x.ano < anoAtual && x.ano >= 2007 && dMed(x.ano));
+    const inclinacao = (campo, sinal) => {
+      const pares = [];
+      for (let i = 1; i < anos.length; i++) {
+        const a0 = anos[i - 1], a1 = anos[i];
+        if (a1.ano - a0.ano === 1 && a0[campo] > 0 && a1[campo] > 0)
+          pares.push([Math.log(dMed(a1.ano) / dMed(a0.ano)), Math.log(a1[campo] / a0[campo])]);
+      }
+      if (pares.length < 15) return null;
       const mx = pares.reduce((p, q) => p + q[0], 0) / pares.length, my = pares.reduce((p, q) => p + q[1], 0) / pares.length;
       const sxy = pares.reduce((p, q) => p + (q[0] - mx) * (q[1] - my), 0), sxx = pares.reduce((p, q) => p + (q[0] - mx) ** 2, 0), syy = pares.reduce((p, q) => p + (q[1] - my) ** 2, 0);
-      const corr = sxy / Math.sqrt(sxx * syy);
-      if (sxx > 0 && corr <= -0.4) elast = sxy / sxx;
-    }
-    const alvo = CEN_PERGUNTAS.cambio[0].opcoes.find(o => o.id === r).v;
-    const dAtual = ult ? dMed(ult.ano) : null;
-    const varDol = dAtual ? (alvo / dAtual - 1) * 100 : null;
-    const impEst = elast != null && ult ? ult.importacao_usd * Math.pow(alvo / dAtual, elast) : null;
-    const varImp = impEst != null ? (impEst / ult.importacao_usd - 1) * 100 : null;
-    const varCusto = pctImp != null && varDol != null ? pctImp / 100 * varDol : null;
-    const numeros = varDol == null ? null
-      : `Com o dólar a R$ ${alvo.toLocaleString('pt-BR', { minimumFractionDigits: 2 })} (${pctL(varDol, 1, true)} em relação à média de ${ult.ano}), `
-        + (varImp != null ? `no primeiro ano com esse câmbio a importação anual do segmento tenderia a ficar cerca de <strong>${pctL(Math.abs(varImp), 0)} ${varImp >= 0 ? 'maior' : 'menor'}</strong> que em ${ult.ano}: em torno de ${fmt.usd(impEst)} no ano, em vez de ${fmt.usd(ult.importacao_usd)}` : 'não há histórico suficiente neste segmento para estimar o efeito na importação')
-        + (varCusto != null ? `, e o custo dos insumos ${varCusto >= 0 ? 'subiria' : 'cairia'} cerca de ${pctL(Math.abs(varCusto), 1)}` : '') + '.';
-    const textos = {
-      baixo: [
-        'Com o dólar mais barato, o produto importado chega mais barato em reais: a <strong>pressão sobre a produção nacional aumenta</strong> e a penetração da importação tende a subir mais rápido que no ritmo atual.',
-        'A exportação perde competitividade, porque o produto brasileiro fica mais caro lá fora.',
-        pctImp ? `Por outro lado, os insumos importados ficam mais baratos: ${pctL(pctImp, 0)} dos insumos da atividade borracha e plástico vêm de fora, o que alivia custos.` : null,
-        'Em resumo: alívio de custos, mas mais concorrência. O cenário 1, com as importações chinesas "no ritmo atual", tende a ficar ainda mais desfavorável.',
-      ],
-      atual: [
-        'Com o dólar perto do nível atual, as tendências recentes se mantêm: a referência é o cenário 1 com "ritmo atual".',
-        (() => {
-          const desde = anos.filter(x => dMed(x.ano) >= 5);
-          if (desde.length < 2) return null;
-          const maior = anos.reduce((p, q) => q.importacao_usd > p.importacao_usd ? q : p, anos[0]);
-          return `Desde ${desde[0].ano}, com o dólar acima de R$ 5, a importação do setor passou de ${fmt.usd(desde[0].importacao_usd)} para ${fmt.usd(desde[desde.length - 1].importacao_usd)}${maior.ano === desde[desde.length - 1].ano ? ', o maior valor da série' : ''}: o câmbio sozinho não tem freado a concorrência, em especial a chinesa.`;
-        })(),
-      ],
-      alto: [
-        'Com o dólar mais caro, o importado encarece em reais: há um <strong>alívio de curto prazo para a produção nacional</strong>, e a exportação ganha competitividade.',
-        pctImp ? `Mas ${pctL(pctImp, 0)} dos insumos da atividade borracha e plástico são importados (borracha, químicos, negro de fumo): o custo de produção também sobe, o que reduz parte do ganho.` : 'Mas parte dos insumos é importada, o que eleva o custo de produção.',
-        'O histórico mostra que, nos anos de dólar em alta, a importação em dólares recuou, mas voltou a crescer quando o câmbio se estabilizou.',
-      ],
+      if (!(sxx > 0 && syy > 0)) return null;
+      return sinal * sxy / Math.sqrt(sxx * syy) >= 0.4 ? sxy / sxx : null;
     };
-    const notaElast = elast != null ? `Estimativa pela relação observada entre ${anos[0].ano} e ${ult.ano}: em média, cada 10% de alta do dólar veio acompanhada de queda de ${pctL(Math.abs(elast) * 10, 0)} na importação do segmento no mesmo ano. É um efeito de curto prazo (no mesmo ano da mudança do dólar), não uma projeção para ${CEN_HORIZONTE} como nos outros cenários: preços externos, demanda e frete também pesam.` : null;
-    $('#cen-cambio-resultado').innerHTML = cenResultado('No primeiro ano com esse câmbio:', [numeros].concat(textos[r], [notaElast]), [
-      cardL({ rotulo: 'Dólar no cenário', valor: 'R$ ' + alvo.toLocaleString('pt-BR', { minimumFractionDigits: 2 }), serie: [], sub: dAtual ? `média de ${ult.ano}: R$ ${dAtual.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : '' }),
-      impEst != null ? cardL({ rotulo: 'Importação no ano (estimada)', valor: fmt.usd(impEst), serie: [], delta: varImp, deltaRuim: true, sub: `1º ano com esse câmbio · ${ult.ano}: ${fmt.usd(ult.importacao_usd)}` }) : null,
-      varCusto != null ? cardL({ rotulo: 'Custo dos insumos', valor: pctL(varCusto, 1, true), serie: [], sub: `${pctL(pctImp, 0)} dos insumos são importados` }) : null,
-    ]);
-    dualAxisLineChart($('#cen-cambio-chart'), {
-      categories: anos.map(x => x.ano), formatYLeft: fmt.usd, formatYRight: v => 'R$ ' + v.toLocaleString('pt-BR', { maximumFractionDigits: 1 }), height: 260, plainAxis: true,
-      seriesLeft: { label: 'Importação (US$ FOB)', color: 'var(--series-6)', values: anos.map(x => x.importacao_usd) },
-      seriesRight: { label: 'Dólar médio (R$)', color: 'var(--series-2)', values: anos.map(x => dMed(x.ano)) },
-    });
-    $('#cen-cambio-sub').textContent = `${rotuloCnae(cen.seg)}: importação anual em US$ e dólar médio do ano, ${anos.length ? anos[0].ano + '–' + ult.ano : ''}. Câmbio não é simulado em números: o efeito depende de preços, contratos e da reação dos concorrentes.`;
+    return {
+      imp: inclinacao('importacao_usd', -1), exp: inclinacao('exportacao_usd', 1),
+      periodo: anos.length ? `${anos[0].ano}–${anos[anos.length - 1].ano}` : '',
+    };
   }
 
-  // ---- Cenário 3: demanda dos clientes ----
-  function cenDemanda() {
-    $('#cen-demanda-perguntas').innerHTML = cenPerguntasHtml('demanda');
+  // Projeção ano a ano, do ano-base até o horizonte. O mercado (consumo
+  // aparente) cresce no ritmo histórico, ajustado pela demanda dos clientes;
+  // a demanda acima (ou abaixo) do ritmo atual se divide entre nacional e
+  // importado na proporção do ano-base. Importações e exportações seguem os
+  // ritmos da pergunta e o efeito do dólar; a produção nacional é o que sobra:
+  // produção = mercado − importação + exportação.
+  function cenProjetar(resp) {
     const b = cenBase();
-    const el = $('#cen-demanda-resultado');
-    const c = state.data.cadeia;
-    if (!b || !c) { el.innerHTML = '<div class="empty-note">Sem dados para este segmento.</div>'; return; }
-    const anoD = Math.max(...c.produto.destinos.map(x => x.ano));
-    const ds = c.produto.destinos.filter(x => x.ano === anoD);
-    const tot = ds.reduce((p, q) => p + q.valor, 0);
-    const share = cods => ds.filter(x => x.tipo === 'atividade' && cods.includes(x.cod)).reduce((p, q) => p + q.valor, 0) / tot;
-    const shVeic = share(['2991', '2992', '4900', '4500']);
-    const shFam = ds.filter(x => x.tipo === 'demanda_final' && x.cod === 'familias').reduce((p, q) => p + q.valor, 0) / tot;
-    const r = cen.resp.demanda;
-    const opV = CEN_PERGUNTAS.demanda[0].opcoes.find(o => o.id === r.veic);
-    const opF = CEN_PERGUNTAS.demanda[1].opcoes.find(o => o.id === r.fam);
-    const { g, s, sd, n } = b;
-    // Ritmo atual = crescimento médio anual real do consumo aparente do segmento.
+    if (!b) return null;
+    const { g, sd, s, n } = b;
     const m = (sd.mercado || {}).yearly || [];
     const gCA = m.length > 1 ? (Math.pow(m[m.length - 1].consumo_aparente_real / m[0].consumo_aparente_real, 1 / (m[m.length - 1].ano - m[0].ano)) - 1) * 100 : 0;
-    // "Segue o Focus": o bloco cresce no ritmo esperado pelo mercado (diferença em relação ao ritmo atual)
-    const dV = opV.focus != null ? opV.focus - gCA : opV.v;
-    const dF = opF.focus != null ? opF.focus - gCA : opF.v;
-    const gTot = gCA + shVeic * dV + shFam * dF;          // % ao ano da demanda total
-    const ca = g.producao + g.importacao - g.exportacao;
-    const partNac = ca > 0 ? Math.max(0, 1 - g.importacao / ca) : 1;
-    const caRef = ca * Math.pow(1 + gCA / 100, n), caCen = ca * Math.pow(1 + gTot / 100, n);
-    const dDem = (caCen / caRef - 1) * 100;              // diferença em relação ao ritmo atual, em 2030
-    const dProd = (caCen - caRef) * partNac;
-    const dProdTot = (caCen - ca) * partNac;
-    const emp = cenEmpregos(dProd);
-    const empTot = cenEmpregos(dProdTot);
-    const sentido = dDem > 0.05 ? 'acima do' : dDem < -0.05 ? 'abaixo do' : 'igual ao';
-    el.innerHTML = cenResultado(`Até ${CEN_HORIZONTE}, nesse cenário:`, [
-      `O mercado do segmento cresceria ${pctL(gTot, 1, true)} ao ano, ${sentido} ritmo atual (${pctL(gCA, 1, true)} ao ano). Veículos e transporte respondem por ${pctL(shVeic * 100, 0)} das vendas de artigos de borracha e o consumo das famílias por ${pctL(shFam * 100, 0)}.`,
-      `Mantida a fatia atual da produção nacional no mercado (${pctL(partNac * 100, 0)}), a produção chegaria a ${CEN_HORIZONTE} com ${fmt.brl(Math.abs(dProdTot))} ${dProdTot >= 0 ? 'a mais' : 'a menos'} por ano que em ${s.ano_base}${empTot ? `, cerca de <strong>${arredE(empTot.dir)} empregos diretos</strong>${empTot.ind != null ? ` e ${arredE(empTot.ind)} na cadeia` : ''} ${dProdTot >= 0 ? 'a mais' : 'a menos'}` : ''}.`,
-      Math.abs(dProd) > 1 ? `Em relação ao ritmo atual, são ${fmt.brl(Math.abs(dProd))} ${dProd >= 0 ? 'a mais' : 'a menos'} de produção por ano${emp ? `, cerca de <strong>${arredE(emp.dir)} empregos diretos</strong>${emp.ind != null ? ` e ${arredE(emp.ind)} na cadeia` : ''} ${dProd >= 0 ? 'a mais' : 'a menos'}` : ''}.` : 'Com as duas demandas no ritmo atual, este é o cenário de referência.',
-      dDem > 0 ? 'Atenção: se a importação mantiver o ritmo do cenário 1, parte desse crescimento pode ir para o produto importado, e não para a produção nacional.' : dDem < 0 ? 'Com demanda menor, a concorrência com o importado tende a ficar mais acirrada, o que pode ampliar a perda.' : null,
-      `Pesos dos clientes: Contas Nacionais/IBGE (${anoD}), para todos os artigos de borracha, inclusive pneus novos; servem como aproximação para o segmento.`,
-    ], [
-      cardL({ rotulo: 'Crescimento do mercado', valor: pctL(gTot, 1, true), serie: [], sub: `ao ano · ritmo atual ${pctL(gCA, 1, true)}` }),
-      cardL({ rotulo: `Produção nacional · ${s.ano_base}–${CEN_HORIZONTE}`, valor: (dProdTot >= 0 ? '+' : '−') + fmt.brl(Math.abs(dProdTot)), serie: [], sub: Math.abs(dProd) > 1 ? `${dProd >= 0 ? '+' : '−'}${fmt.brl(Math.abs(dProd))} vs ritmo atual · R$ de ${anoBasePrecos()}` : `por ano em ${CEN_HORIZONTE} · R$ de ${anoBasePrecos()}` }),
-      empTot ? cardL({ rotulo: `Empregos diretos · ${s.ano_base}–${CEN_HORIZONTE}`, valor: (dProdTot >= 0 ? '+' : '−') + arredE(empTot.dir), serie: [], sub: emp && Math.abs(dProd) > 1 ? `${dProd >= 0 ? '+' : '−'}${arredE(emp.dir)} vs ritmo atual` : (empTot.ind != null ? `e ${arredE(empTot.ind)} na cadeia` : 'no segmento') }) : null,
-    ]);
+    const pesos = cenPesosClientes();
+    const oV = cenOpcao('veic', resp.veic), oF = cenOpcao('fam', resp.fam);
+    const dV = oV.focus != null ? oV.focus - gCA : oV.v, dF = oF.focus != null ? oF.focus - gCA : oF.v;
+    const gMerc = gCA + (pesos ? pesos.veic * dV + pesos.fam * dF : 0);
+    const temChina = g.importacao_china != null && g.importacao_china > 0;
+    const gChina = !temChina ? 0 : resp.imp === 'ritmo' ? (g.g_importacao_china || 0) : resp.imp === 'desacelera' ? (g.g_importacao_resto || 0) : -5;
+    const gResto = temChina ? (g.g_importacao_resto || 0) : (g.g_importacao || 0);
+    const gExp = g.g_exportacao || 0;
+    const sens = cenSensCambio();
+    const dol = cenOpcao('dolar', resp.dolar).v, dolRef = cenOpcao('dolar', 'atual').v;
+    const fM = sens.imp != null ? Math.pow(dol / dolRef, sens.imp) : 1;
+    const fX = sens.exp != null ? Math.pow(dol / dolRef, sens.exp) : 1;
+    const P0 = g.producao, X0 = g.exportacao;
+    const Mc0 = temChina ? g.importacao_china : 0, Mr0 = temChina ? g.importacao_resto : g.importacao;
+    const CA0 = P0 + Mc0 + Mr0 - X0, M0 = Mc0 + Mr0, pen0 = M0 / CA0;
+    const pw = (r, t) => Math.pow(1 + r / 100, t);
+    const serie = [];
+    for (let t = 0; t <= n; t++) {
+      const ca = CA0 * pw(gMerc, t), extra = ca - CA0 * pw(gCA, t);
+      const efM = t ? fM : 1, efX = t ? fX : 1;
+      const mc = (Mc0 * pw(gChina, t) + extra * pen0 * (M0 ? Mc0 / M0 : 0)) * efM;
+      const mr = (Mr0 * pw(gResto, t) + extra * pen0 * (M0 ? Mr0 / M0 : 1)) * efM;
+      const x = X0 * pw(gExp, t) * efX;
+      const p = Math.max(0, ca - mc - mr + x);
+      serie.push({ ano: s.ano_base + t, ca, mc, mr, x, p, pen: (mc + mr) / ca * 100, ch: mc / ca * 100 });
+    }
+    return { serie, ini: serie[0], fim: serie[serie.length - 1], gCA, gMerc, gChina, gResto, gExp, temChina, pesos, sens, dol, dolRef, fM, fX, anoBase: s.ano_base };
+  }
+
+  function cenProntoAtivo() {
+    const p = CEN_PRONTOS.find(x => CEN_PERGUNTAS.every(q => x.resp[q.id] === cen.resp[q.id]));
+    return p ? p.id : null;
+  }
+
+  function cenPerguntasHtml() {
+    return CEN_PERGUNTAS.map(q => `<fieldset class="cen-q"><legend>${q.texto}</legend>` + q.opcoes.map(o =>
+      `<label class="cen-op${cen.resp[q.id] === o.id ? ' sel' : ''}"><input type="radio" name="cen-q-${q.id}" value="${o.id}" data-q="${q.id}"${cen.resp[q.id] === o.id ? ' checked' : ''}>${o.rotulo}</label>`).join('') + '</fieldset>').join('');
+  }
+
+  function renderCenarios() {
+    if (!$('#cen-seg')) return;
+    const ativo = cenProntoAtivo();
+    $('#cen-prontos').innerHTML = `<span class="cen-prontos-rot">Cenários prontos:</span>` + CEN_PRONTOS.map(p =>
+      `<button type="button" class="cen-pronto${p.id === ativo ? ' active' : ''}" data-pronto="${p.id}" title="${p.desc}">${p.rotulo}</button>`).join('')
+      + (ativo ? '' : '<span class="cen-pronto-pers">Personalizado</span>');
+    $('#cen-perguntas').innerHTML = cenPerguntasHtml();
+    const el = $('#cen-resultado');
+    const r = cenProjetar(cen.resp), ref = cenProjetar(CEN_REF);
+    const charts = ['#cen-chart-producao', '#cen-chart-importados', '#cen-chart-decomp'];
+    if (!r) {
+      el.innerHTML = '<div class="empty-note">Sem dados para este segmento.</div>';
+      charts.forEach(id => { $(id).innerHTML = ''; });
+      return;
+    }
+    const { ini, fim, anoBase: a0, temChina, pesos, sens } = r;
+    const ehRef = ativo === 'referencia';
+    const dP = fim.p - ini.p, dPref = fim.p - ref.fim.p;
+    const emp = cenEmpregos(dP), empRef = cenEmpregos(dPref);
+    const dPen = fim.pen - ini.pen;
+    const leitura = dP < 0 && dPen > 2 ? 'o setor <strong>perde espaço no próprio mercado</strong> e produz menos que hoje'
+      : dP >= 0 && dPen > 2 ? 'a produção cresce, mas <strong>o importado avança mais rápido</strong>'
+      : dPen < -2 ? 'o setor <strong>recupera mercado</strong> frente aos importados'
+      : 'o setor <strong>mantém, grosso modo, sua posição</strong> no mercado brasileiro';
+    const brlD = v => `${fmt.brl(Math.abs(v))} ${v >= 0 ? 'a mais' : 'a menos'}`;
+    const empTxt = e => e ? `, cerca de <strong>${arredE(e.dir)} empregos diretos</strong>${e.ind != null ? ` e ${arredE(e.ind)} na cadeia de fornecedores` : ''} ${e.dir >= 0 ? 'a mais' : 'a menos'}` : '';
+    // Câmbio: efeito sobre a importação em relação ao dólar de R$ 5,50.
+    const cad = (state.data.cadeia.atividades || []).find(a => a.cod === state.data.cadeia.config.atividade);
+    const pctImp = cad && cad.pct_insumos_importados ? cad.pct_insumos_importados * 100 : null;
+    const varDol = (r.dol / r.dolRef - 1) * 100;
+    const dolL = v => 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const txtCambio = Math.abs(varDol) < 0.5 ? null
+      : sens.imp == null
+        ? `Dólar a ${dolL(r.dol)}: neste segmento o histórico não mostra relação clara entre dólar e importação, por isso o câmbio não altera os números.`
+        : `Dólar a ${dolL(r.dol)} (${pctL(varDol, 0, true)} em relação a R$ 5,50): pela relação observada no segmento (${sens.periodo}), a importação fica cerca de <strong>${pctL(Math.abs((r.fM - 1) * 100), 0)} ${r.fM >= 1 ? 'maior' : 'menor'}</strong>${sens.exp != null ? ` e a exportação cerca de ${pctL(Math.abs((r.fX - 1) * 100), 0)} ${r.fX >= 1 ? 'maior' : 'menor'}` : ''} do que com o dólar no nível atual`
+          + (pctImp != null ? `. Em compensação, o custo dos insumos ${varDol >= 0 ? 'sobe' : 'cai'} cerca de ${pctL(Math.abs(pctImp / 100 * varDol), 1)}, já que ${pctL(pctImp, 0)} deles são importados.` : '.');
+    el.innerHTML = `<div class="cen-res-cab">Em ${CEN_HORIZONTE}, nesse cenário:</div><div class="sec-cards cen-cards">` + [
+      cardL({ rotulo: `Produção nacional · ${CEN_HORIZONTE}`, valor: fmt.brl(fim.p), serie: [], delta: (fim.p / ini.p - 1) * 100, sub: `vs ${a0}${ehRef ? '' : ` · referência: ${fmt.brl(ref.fim.p)}`}` }),
+      cardL({ rotulo: `Importados no mercado · ${CEN_HORIZONTE}`, valor: pctL(fim.pen), serie: [], sub: `${pctL(ini.pen)} em ${a0}${ehRef ? '' : ` · referência: ${pctL(ref.fim.pen)}`}` }),
+      temChina ? cardL({ rotulo: `China no mercado · ${CEN_HORIZONTE}`, valor: pctL(fim.ch), serie: [], sub: `${pctL(ini.ch)} em ${a0}${ehRef ? '' : ` · referência: ${pctL(ref.fim.ch)}`}` }) : null,
+      emp ? cardL({ rotulo: `Empregos diretos · ${a0}–${CEN_HORIZONTE}`, valor: sinalE(emp.dir), serie: [], sub: !ehRef && empRef ? `${sinalE(empRef.dir)} vs referência` : (emp.ind != null ? `${sinalE(emp.ind)} na cadeia` : 'no segmento') }) : null,
+    ].filter(Boolean).join('') + '</div><ul class="cen-texto">' + [
+      `O mercado brasileiro do segmento cresce ${pctL(r.gMerc, 1, true)} ao ano (ritmo atual: ${pctL(r.gCA, 1, true)})${pesos ? `. Veículos e transporte respondem por ${pctL(pesos.veic * 100, 0)} das vendas de artigos de borracha e o consumo das famílias por ${pctL(pesos.fam * 100, 0)}` : ''}.`,
+      `Os importados passam de ${pctL(ini.pen)} para <strong>${pctL(fim.pen)}</strong> do mercado${temChina ? `, e a China, de ${pctL(ini.ch)} para <strong>${pctL(fim.ch)}</strong> (${cenOpcao('imp', cen.resp.imp).expl}${cen.resp.imp === 'caem' ? '' : `, ${taxaFmt(r.gChina)}`})` : ''}: ${leitura}.`,
+      `A produção nacional chega a ${CEN_HORIZONTE} com ${brlD(dP)} por ano que em ${a0} (${pctL((fim.p / ini.p - 1) * 100, 0, true)})${empTxt(emp)}.`,
+      !ehRef && Math.abs(dPref) > 1 ? `Em relação ao cenário "tudo no ritmo atual", são ${brlD(dPref)} de produção em ${CEN_HORIZONTE}${empTxt(empRef)}.` : null,
+      txtCambio,
+      !temChina ? 'Neste segmento quase não há importação da China; a primeira pergunta pesa pouco aqui.' : null,
+    ].filter(Boolean).map(f => `<li>${f}</li>`).join('') + '</ul>';
+
+    // Trajetórias: histórico (PIA + Comexstat) e projeções a partir do ano-base.
+    const sd = state.data.sectors[cen.seg];
+    const hist = ((sd.mercado || {}).yearly || []).filter(x => x.ano <= a0);
+    const cats = hist.map(x => x.ano).concat(r.serie.slice(1).map(x => x.ano));
+    const proj = (serie, campo) => cats.map(a => { const x = serie.find(y => y.ano === a); return x ? x[campo] : null; });
+    const histV = campo => cats.map(a => { const x = hist.find(y => y.ano === a); return x ? x[campo] : null; });
+    const series = (histCampo, campo) => [
+      { label: 'Histórico', color: 'var(--series-1)', noEndLabel: true, values: histV(histCampo) },
+      ehRef ? null : { label: 'Tudo no ritmo atual', color: 'var(--text-muted)', dashed: true, values: proj(ref.serie, campo) },
+      { label: ehRef ? 'Tudo no ritmo atual' : 'Seu cenário', color: 'var(--accent)', dashed: true, values: proj(r.serie, campo) },
+    ].filter(Boolean);
+    lineChart($('#cen-chart-producao'), { categories: cats, series: series('producao_real', 'p'), formatY: fmt.brl, height: 240, endLabels: true });
+    lineChart($('#cen-chart-importados'), { categories: cats, series: series('penetracao_importacao', 'pen'), formatY: v => pctL(v, 0), formatEndLabel: v => pctL(v, 0), height: 240, endLabels: true, yMin0: true });
+    $('#cen-chart-producao-sub').textContent = `${rotuloCnae(cen.seg)}: valor da produção, R$ de ${anoBasePrecos()}. Linhas tracejadas: projeção até ${CEN_HORIZONTE}.`;
+    $('#cen-chart-importados-sub').textContent = `Importação como % do consumo aparente (produção + importação − exportação).`;
+
+    // Por que a produção muda: a variação do mercado menos o que vai para o
+    // importado, mais a exportação.
+    const sinalFmt = v => Math.abs(v) < 0.5 ? 'R$ 0' : sinalBrl(v);
+    const itens = [{ label: 'Mercado', value: fim.ca - ini.ca }];
+    if (temChina) itens.push({ label: 'China', value: -(fim.mc - ini.mc) }, { label: 'Outras origens', value: -(fim.mr - ini.mr) });
+    else itens.push({ label: 'Importação', value: -(fim.mc + fim.mr - ini.mc - ini.mr) });
+    itens.push({ label: 'Exportação', value: fim.x - ini.x }, { label: 'Produção', value: dP, isTotal: true });
+    waterfallChart($('#cen-chart-decomp'), { items: itens, formatY: sinalFmt, height: 250 });
+    $('#cen-chart-decomp-sub').textContent = `Variação entre ${a0} e ${CEN_HORIZONTE}, R$ de ${anoBasePrecos()}. Barras verdes somam à produção nacional; vermelhas tiram: mais importação significa menos espaço para o produto nacional.`;
+  }
+
+  function aplicarFocusNosCenarios() {
+    const f = shared().focus;
+    if (!f) return;
+    const anosF = Object.keys(f.indicadores['Câmbio'] || {}).map(Number).filter(a => a <= CEN_HORIZONTE);
+    const anoDol = anosF.length ? Math.max(...anosF) : null;
+    const dol = anoDol ? focusVal('Câmbio', anoDol) : null;
+    const [, qD, qV, qF] = CEN_PERGUNTAS;
+    if (dol != null && !qD.opcoes.some(o => o.id === 'focus')) qD.opcoes.push({ id: 'focus', rotulo: `Segue o Focus: R$ ${dol.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} em ${anoDol}`, v: dol });
+    const gInd = focusMedia('PIB Indústria', anoAtual, CEN_HORIZONTE);
+    const gFam = focusMedia('PIB Despesa de consumo das famílias', anoAtual, CEN_HORIZONTE);
+    if (gInd != null && !qV.opcoes.some(o => o.id === 'focus')) qV.opcoes.push({ id: 'focus', rotulo: `Segue o Focus: PIB da indústria de ${pctL(gInd, 1, true)} ao ano`, focus: gInd });
+    if (gFam != null && !qF.opcoes.some(o => o.id === 'focus')) qF.opcoes.push({ id: 'focus', rotulo: `Segue o Focus: consumo das famílias de ${pctL(gFam, 1, true)} ao ano`, focus: gFam });
+  }
+
+  function setupCenarios() {
+    const segBox = $('#cen-seg');
+    if (!segBox) return;
+    aplicarFocusNosCenarios();
+    renderFocus();
+    const disp = setores().filter(c => state.data.sectors[c.codigo] && state.data.sectors[c.codigo].simulador);
+    if (!disp.length) return;
+    cen.seg = disp[0].codigo;
+    const marcarSeg = () => segBox.querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.seg === cen.seg));
+    segBox.innerHTML = disp.map(c => `<button type="button" class="seg-btn" data-seg="${c.codigo}"><span class="seg-btn-nome">${c.rotulo_exec || c.rotulo}</span><span class="seg-btn-cnae">${codigoCurto(c)}</span></button>`).join('');
+    marcarSeg();
+    segBox.addEventListener('click', e => { const b = e.target.closest('button[data-seg]'); if (b) { cen.seg = b.dataset.seg; marcarSeg(); renderCenarios(); } });
+    $('#cen-prontos').addEventListener('click', e => {
+      const b = e.target.closest('button[data-pronto]');
+      if (!b) return;
+      cen.resp = { ...CEN_PRONTOS.find(p => p.id === b.dataset.pronto).resp };
+      renderCenarios();
+    });
+    $('#simulador-view').addEventListener('change', e => {
+      const i = e.target;
+      if (i.type !== 'radio' || !i.dataset.q) return;
+      cen.resp[i.dataset.q] = i.value;
+      renderCenarios();
+    });
+    renderCenarios();
   }
 
   // ---------------------------------------------------------------------
@@ -1500,55 +1541,6 @@
       + `</tbody></table></div>${jr}<p class="focus-nota">O dólar e o crescimento esperados também aparecem como opção "Segue o Focus" no Simulador de cenários. Fonte: Focus/BCB. Elaboração: DECAP/FIESP.</p>`;
     const nota = $('#cen-nota-focus');
     if (nota) nota.innerHTML = `As opções "Segue o Focus" usam as expectativas de mercado do boletim Focus (Banco Central, pesquisa de ${d}), que estão na aba Expectativas de mercado em Dados do setor.`;
-  }
-
-  function aplicarFocusNosCenarios() {
-    const f = shared().focus;
-    if (!f) return;
-    const dol = focusVal('Câmbio', anoAtual + 1);
-    const opc = CEN_PERGUNTAS.cambio[0].opcoes;
-    if (dol != null && !opc.some(o => o.id === 'focus')) opc.push({ id: 'focus', rotulo: `Segue o Focus: R$ ${dol.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} em ${anoAtual + 1}`, v: dol });
-    const gInd = focusMedia('PIB Indústria', anoAtual, CEN_HORIZONTE);
-    const gFam = focusMedia('PIB Despesa de consumo das famílias', anoAtual, CEN_HORIZONTE);
-    const [qV, qF] = CEN_PERGUNTAS.demanda;
-    if (gInd != null && !qV.opcoes.some(o => o.id === 'focus')) qV.opcoes.push({ id: 'focus', rotulo: `Segue o Focus: PIB da indústria de ${pctL(gInd, 1, true)} ao ano`, focus: gInd });
-    if (gFam != null && !qF.opcoes.some(o => o.id === 'focus')) qF.opcoes.push({ id: 'focus', rotulo: `Segue o Focus: consumo das famílias de ${pctL(gFam, 1, true)} ao ano`, focus: gFam });
-  }
-
-  function renderCenarios() {
-    if (!$('#cen-seg')) return;
-    if (cen.aba === 'china') cenChina();
-    if (cen.aba === 'cambio') cenCambio();
-    if (cen.aba === 'demanda') cenDemanda();
-  }
-
-  function setupCenarios() {
-    const segBox = $('#cen-seg');
-    if (!segBox) return;
-    aplicarFocusNosCenarios();
-    renderFocus();
-    const disp = setores().filter(c => state.data.sectors[c.codigo] && state.data.sectors[c.codigo].simulador);
-    if (!disp.length) return;
-    cen.seg = disp[0].codigo;
-    const marcarSeg = () => segBox.querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.seg === cen.seg));
-    segBox.innerHTML = disp.map(c => `<button type="button" class="seg-btn" data-seg="${c.codigo}"><span class="seg-btn-nome">${c.rotulo_exec || c.rotulo}</span><span class="seg-btn-cnae">${codigoCurto(c)}</span></button>`).join('');
-    marcarSeg();
-    segBox.addEventListener('click', e => { const b = e.target.closest('button[data-seg]'); if (b) { cen.seg = b.dataset.seg; marcarSeg(); renderCenarios(); } });
-    $('#cen-abas').addEventListener('click', e => {
-      const b = e.target.closest('button[data-cen]');
-      if (!b) return;
-      cen.aba = b.dataset.cen;
-      $('#cen-abas').querySelectorAll('button').forEach(x => x.classList.toggle('active', x === b));
-      document.querySelectorAll('.cen-painel').forEach(p => { p.hidden = p.dataset.cen !== cen.aba; });
-      renderCenarios();
-    });
-    $('#simulador-view').addEventListener('change', e => {
-      const i = e.target;
-      if (i.type !== 'radio' || !i.dataset.cen) return;
-      cen.resp[i.dataset.cen][i.dataset.q] = i.value;
-      renderCenarios();
-    });
-    renderCenarios();
   }
 
   // ---------------------------------------------------------------------
