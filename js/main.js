@@ -1267,7 +1267,7 @@
   // a indústria de transformação no município (RAIS), no estado (CEMPRE) e
   // no Brasil (CEMPRE e PIA). Nada é gravado nem enviado: tudo no navegador.
   // ---------------------------------------------------------------------
-  const emp = { seg: null, uf: null, mun: '', func: '', sal: '', fat: '', exp: '', custos: '', inv: '' };
+  const emp = { seg: null, uf: null, mun: null, func: '', sal: '', fat: '', exp: '', custos: '', inv: '' };
 
   function setupEmpresa() {
     const box = $('#cen-empresa-form');
@@ -1284,7 +1284,7 @@
       const k = e.target.dataset.campo;
       if (!k) return;
       emp[k] = e.target.value;
-      if (k === 'uf') { emp.mun = ''; renderEmpresa(true); } else renderEmpresa(false);
+      if (k === 'uf') { emp.mun = null; renderEmpresa(true); } else renderEmpresa(false);
     });
   }
 
@@ -1295,8 +1295,16 @@
     const mun = sd.municipios, ce = sd.cempre;
     if (!mun || !ce) { box.innerHTML = '<div class="empty-note">Sem dados para este segmento.</div>'; $('#cen-empresa-res').innerHTML = ''; if ($('#emp-municipio')) $('#emp-municipio').innerHTML = ''; return; }
     const ufsCod = [...new Set(mun.itens.map(x => x.uf))].sort((a, b) => (NOME_UF[SIGLA_POR_COD[a]] || a).localeCompare(NOME_UF[SIGLA_POR_COD[b]] || b));
-    if (!emp.uf || !ufsCod.includes(emp.uf)) { emp.uf = ufsCod.includes('35') ? '35' : ufsCod[0]; emp.mun = ''; refazForm = true; }
+    if (!emp.uf || !ufsCod.includes(emp.uf)) { emp.uf = ufsCod.includes('35') ? '35' : ufsCod[0]; emp.mun = null; refazForm = true; }
     const muns = mun.itens.filter(x => x.uf === emp.uf).sort((a, b) => a.nome.localeCompare(b.nome));
+    // Município padrão: o maior polo do segmento no estado (mais empregos).
+    // null = ainda não escolhido; '' = o usuário escolheu "(não informar)".
+    if (emp.mun && !muns.some(x => x.id === emp.mun)) emp.mun = null;
+    if (emp.mun === null) {
+      const polo = muns.reduce((a, b) => (!a || (b.vinc || 0) > (a.vinc || 0) ? b : a), null);
+      emp.mun = polo ? polo.id : '';
+      refazForm = true;
+    }
     if (refazForm || !box.dataset.pronto || box.dataset.seg !== emp.seg) {
       box.innerHTML = `
         <label class="emp-campo"><span>Estado</span><select data-campo="uf">${ufsCod.map(c => `<option value="${c}"${c === emp.uf ? ' selected' : ''}>${NOME_UF[SIGLA_POR_COD[c]] || c}</option>`).join('')}</select></label>
